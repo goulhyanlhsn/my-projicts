@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+  <h3 id="mult" style="text-align: center; top:10%"></h3>
+
+
+
+</body>
+<script>
+
+  var num = [ [1], [2], [3], [4], [5], [6], [7], [8], [9], [10]  ];
+  
+   for (var i = 0; i < num.length; i++) {
+        document.getElementById("mult").innerHTML += `<h1>multiplication table of ${num[i]}</h1> <br>`;
+
+     for (var j = 1; j < num.length +1; j++) {
+       console.log( ` ${num[i]} X ${j}  ` + " = " + num[i]*j );
+         document.getElementById("mult").innerHTML += `  ${num[i]} X ${j}  = ${num[i]*j} <br>`;
+     }
+      //console.log( `1 X ${num[i]}` + " = " + num[i]*1 );
+     // document.getElementById("mult").innerHTML += `1 X ${num[i]} = ${num[i]*1} <br>`;
+   }
+</script>
+</html>

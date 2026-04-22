@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <div style="text-align: center; margin-top: 10%; background-color: #f0f0f0; padding: 20px; border-radius: 10px;">
+        <h1>حساب مؤشر كتلة الجسم (BMI)</h1>
+        <p>أدخل الوزن والطول لحساب مؤشر كتلة الجسم الخاص بك.</p>
+    <div>
+        <h3>الطول</h3>
+        <input type="text" id="longueur">
+    </div>
+    <div>
+        <h3>الوزن</h3>
+        <input type="text" id="poids">
+    </div>
+    <button id="btn" style="margin-top: 4%;">Click</button>
+
+    <div>
+        <h3>مؤشر كتلة الجسم (BMI)</h3>
+        <p id="result"></p>
+  </div>
+
+</body>
+
+
+
+<script>
+
+    // حساب مؤشر كتلة الجسم (BMI)
+    // الوزن بالكيلوغرام والطول بالمتر
+
+    document.getElementById("btn").addEventListener("click" , function() {
+
+        var poids = document.getElementById("poids").value;
+        var longueur = document.getElementById("longueur").value;
+        var bmi = poids / (longueur * longueur);
+        //console.log(bmi);
+
+        if (bmi < 18){
+            document.getElementById("result").innerHTML += bmi.toFixed(2)+"- نقص في الوزن";
+        } else if (bmi >= 18 && bmi < 25) {
+            document.getElementById("result").innerHTML +=  bmi.toFixed(2)+" - وزن طبيعي";
+        } else if (bmi <= 25 && bmi < 30) {
+            document.getElementById("result").innerHTML +=  bmi.toFixed(2)+" - زيادة في الوزن";
+        } else {
+            document.getElementById("result").innerHTML +=  bmi.toFixed(2)+" - سمنة";
+        }
+
+    });
+
+</script>
+
+
+
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="text"> 
+    <button onclick="of()">Go</button>
+    <h3 id="result"></h3>
+</body>
+<script>
+    function of() {
+    var text = document.getElementById("text").value;
+        console.log(text);
+    var text2 = text.toUpperCase();
+      var text3 = text2.replace("O", "Y")
+   // console.log(text.toUpperCase());
+   // console.log(text2); // 'h'
+   var text4 = text2.split("").reverse().join("");
+  // console.log(text3); 
+   document.getElementById("result").textContent = `${text2}--------${text3}--------${text4}`; 
+   }
+</script>
+</html>

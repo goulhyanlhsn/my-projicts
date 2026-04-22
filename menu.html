@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9 Dot Navigation Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons.js"></script>
+</head>
+<body>
+
+        <div class="main">
+            <div  onclick="toggleMenu()">
+                                <ion-icon name="cellular-outline"></ion-icon>
+                <span></span>
+            </div>
+        </div>
+        
+
+        <div class="grid-menu">
+            <div class="menu-item"><ion-icon name="musical-notes-outline"></ion-icon></div>
+            <div class="menu-item"><ion-icon name="time-outline"></ion-icon></div>
+            <div class="menu-item"><ion-icon name="speedometer-outline"></ion-icon></div>
+            <div class="menu-item"><ion-icon name="settings-outline"></ion-icon></div>
+            <div class="menu-item active"><ion-icon name="close-outline"></ion-icon></div>
+            <div class="menu-item"><ion-icon name="play-outline"></ion-icon></div>
+            <div class="menu-item"><ion-icon name="pause-outline"></ion-icon></div>
+            <div class="menu-item"><ion-icon name="stopwatch-outline"></ion-icon></div>
+            <div class="menu-item"><ion-icon name="volume-high-outline"></ion-icon></div>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+    function toggleMenu() {
+        document.querySelector(".grid-menu").classList.toggle("active");
+    }
+    
+</script>
+</html>

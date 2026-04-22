@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدمتي</title>
+   <link rel="icon" type="image/png" href="/images/maintenance.svg">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- AOS Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <!-- Custom Styles -->
+  <style>
+   
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 20px 0;
+    direction: rtl;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, a, button {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  h2.section-title {
+    font-weight: 900;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #007bff;
+  }
+
+  .hero-section {
+    background: linear-gradient(to left, #1565c0, #00c9ff);
+    color: #fff;
+    padding: 100px 0;
+  }
+
+  .hero-section h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  .hero-section p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+  }
+
+  .hero-buttons a {
+    margin-left: 15px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .btn-primary {
+    background-color: #ff6d00;
+    border: none;
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background-color: #e65100;
+  }
+
+  .btn-outline-light {
+    border: 2px solid #fff;
+    color: #fff;
+  }
+
+  .btn-outline-light:hover {
+    background-color: #fff;
+    color: #1565c0;
+  }
+
+  /* ... باقي التنسيقات تبقى كما هي، بدون تكرار font-family ... */
+
+
+
+    .hero-section p {
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+
+    .hero-buttons a {
+      margin-left: 15px;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-primary {
+      background-color: #ff6d00;
+      border: none;
+      color: #fff;
+    }
+
+        body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 20px 0;
+      direction: rtl;
+    }
+
+    h2.section-title {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: #007bff; /* لون الموقع الأساسي */
+      font-size: 2rem;
+    }
+
+    /* صندوق الحرفي */
+    #craftsmen-carousel .service-box {
+      max-width: 220px;
+      margin: 0 auto;
+      padding: 12px 10px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #craftsmen-carousel .service-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 123, 255, 0.25);
+    }
+
+    /* الصورة في الوسط */
+    #craftsmen-carousel .service-box img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #007bff;
+      margin: 0 auto 12px auto;
+      display: block;
+      position: relative;
+      left: 0 !important;
+      top: 0 !important;
+    }
+
+    /* شارة الحالة */
+    #craftsmen-carousel .badge {
+      font-size: 0.7rem;
+      top: 8px !important;
+      left: 8px !important;
+      padding: 3px 8px;
+      border-radius: 20px;
+      position: absolute;
+      background-color: #28a745; /* افتراضي متصل أخضر */
+      color: white;
+    }
+
+    /* شارة غير متصل */
+    #craftsmen-carousel .badge.badge-secondary {
+      background-color: #6c757d !important; /* رمادي */
+    }
+
+    /* اسم الحرفي */
+    #craftsmen-carousel h5 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    /* التخصص */
+    #craftsmen-carousel p {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    /* النجوم */
+    #craftsmen-carousel .text-warning i.fa-star,
+    #craftsmen-carousel .text-warning i.fa-star-half-o,
+    #craftsmen-carousel .text-warning i.fa-star-o {
+      color: #fbbc04; /* لون النجوم */
+      margin: 0 1px;
+    }
+
+    /* زر الحجز */
+    #craftsmen-carousel .btn-primary {
+      padding: 5px 15px;
+      font-size: 0.85rem;
+      border-radius: 20px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    /* تقليل الفراغ بين البطاقات */
+    #craftsmen-carousel .owl-stage {
+      display: flex !important;
+      gap: 10px;
+    }
+
+    #craftsmen-carousel .owl-item {
+      margin: 0 !important;
+    }
+
+    #craftsmen-carousel .item {
+      margin: 0 !important;
+    }
+
+    /* فلتر البحث */
+    .search-filter {
+      max-width: 350px;
+      margin: 0 auto 40px auto;
+    }
+
+    .search-filter input {
+      width: 100%;
+      padding: 10px 15px;
+      font-size: 1rem;
+      border-radius: 50px;
+      border: 1px solid #ddd;
+      outline: none;
+      transition: border-color 0.3s ease;
+      text-align: right;
+    }
+
+    .search-filter input:focus {
+      border-color: #007bff;
+    }
+
+    /* زر تسجيل دخول الحرفيين */
+    .login-craftsman {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 1rem;
+    }
+
+    .login-craftsman a {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 30px;
+      border: 1.5px solid #007bff;
+      color: #007bff;
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .login-craftsman a:hover {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #e65100;
+    }
+
+    .btn-outline-light {
+      border: 2px solid #fff;
+      color: #fff;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #fff;
+      color: #1565c0;
+    }
+
+    .service-box, .client-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+      transition: 0.3s ease-in-out;
+    }
+
+    .service-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .client-box {
+      text-align: center;
+    }
+
+    .client-box img {
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+    }
+
+  
+
+    .contact-section input,
+    .contact-section textarea {
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 100%;
+    }
+
+
+    .service-box {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.service-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+  cursor: pointer;
+}
+
+.section-title {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* تحسين الخطوط والهوامش */
+h5 {
+  font-family: 'Tajawal', sans-serif;
+}
+
+p {
+  font-family: 'Cairo', sans-serif;
+}
+
+
+.transition-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.transition-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+  cursor: pointer;
+}
+
+.section-title {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* تحسين الخطوط والهوامش */
+h5 {
+  font-family: 'Tajawal', sans-serif;
+}
+
+p {
+  font-family: 'Cairo', sans-serif;
+}
+
+.contact-modern {
+  padding: 80px 20px;
+  backdrop-filter: blur(8px);
+  direction: rtl;
+}
+
+.contact-box,
+.contact-form-box {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  transition: transform 0.3s ease;
+  text-align: right;
+}
+
+.contact-box:hover,
+.contact-form-box:hover {
+  transform: translateY(-5px);
+}
+
+.contact-box h2 {
+  font-weight: bold;
+  color: #0056b3;
+}
+
+.contact-box .info p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.contact-box .info i {
+  color: #007bff;
+  margin-right: 10px;
+  margin-left: 0;
+}
+
+.contact-box .social a {
+  font-size: 1.3rem;
+  margin-right: 15px;
+  color: #007bff;
+  transition: color 0.3s ease;
+}
+
+.contact-box .social a:hover {
+  color: #0056b3;
+}
+
+.contact-form-box .form-control {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  text-align: right;
+}
+
+.contact-form-box .btn-primary {
+  border-radius: 10px;
+  padding: 12px;
+  background-color: #007bff;
+  border: none;
+  font-size: 1rem;
+}
+
+.contact-form-box .btn-primary:hover {
+  background-color: #0056b3;
+}
+
+ 
+
+</style>
+  
+</head>
+
+<body>
+
+  <!-- الهيدر -->
+<header class="bg-white shadow-sm py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a href="/" class="navbar-brand font-weight-bold text-primary" style="font-size: 1.5rem;">
+      <i class="fa-solid fa-house-toolbox ml-2"></i> خدمتي
+    </a>
+    <nav>
+      <!-- زيادة المسافات الأفقية بين الروابط بإعطاء margin أكبر -->
+      <a href="/" class="mx-4 text-dark font-weight-bold">رئيسية</a>
+      <a href="/about.html" class="mx-4 text-dark font-weight-bold">الخدمات</a>
+      <a href="/artisans.php" class="mx-4 text-dark font-weight-bold">الحرفيون</a>
+      <a href="contact.html" class="mx-4 text-dark font-weight-bold">اتصل بنا</a>
+    </nav>
+
+
+    <!-- زر جديد على اليسار -->
+    <button class="btn btn-primary ml-3" type="button">تسجيل</button>
+  </div>
+</header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+    <h1 class="mb-3">تواصل معنا</h1>
+          <p style="text-align: center;">     فريق خدمتي يسعده دائمًا الاستماع إليك والرد على استفساراتك في أقرب وقت ممكن. لا تتردد في التواصل معنا عبر النموذج أدناه، أو باستخدام معلومات الاتصال المتوفرة. هدفنا هو خدمتك وتقديم أفضل تجربة ممكنة.</p>
+    </div>
+  </section>
+
+  <!-- contact section -->
+
+
+
+ <!-- Contact Section -->
+ <section class="contact-modern text-end" dir="rtl" id="contact">
+  <div class="container">
+    <div class="row justify-content-center align-items-center">
+      
+      <!-- معلومات التواصل -->
+      <div class="col-lg-5 mb-4 mb-lg-0 contact-box shadow"style="margin-left: 10px;margin-right: 10px;">
+        <h2 class="mb-4">تواصل معنا</h2>
+        <p class="text-muted mb-4">نحن هنا لمساعدتك. ارسل استفسارك أو اقتراحك وسنرد عليك في أقرب وقت ممكن.</p>
+        <div class="info">
+          <p><i class="fas fa-map-marker-alt ms-2"></i> الدار البيضاء، المغرب</p>
+          <p><i class="fas fa-phone ms-2"></i> +212 600 000 000</p>
+          <p><i class="fas fa-envelope ms-2"></i> contact@khidmati.ma</p>
+          <div class="social mt-4">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- نموذج التواصل -->
+      <div class="col-lg-6 contact-form-box shadow">
+        <form>
+          <div class="form-group mb-3">
+            <input type="text" class="form-control text-end" placeholder="الاسم الكامل" required>
+          </div>
+          <div class="form-group mb-3">
+            <input type="email" class="form-control text-end" placeholder="البريد الإلكتروني" required>
+          </div>
+          <div class="form-group mb-3">
+            <textarea class="form-control text-end" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">إرسال</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<footer class="text-white pt-5 pb-3" style="width: 100%; background: linear-gradient(to right, #003366, #0055cc); margin: 0;" dir="rtl">
+  <div class="container-fluid px-0"> <!-- حذف الحشوة الجانبية هنا -->
+    <div class="row text-center text-md-start px-5"> <!-- أضفت الحشوة هنا بدلًا من container-fluid -->
+      
+      <!-- عن خدمتي -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">عن خدمتي</h5>
+        <p>
+          "خدمتي" منصة تساعدك في العثور على فنيين محترفين لخدماتك المنزلية بكفاءة وسرعة. راحتك وأمانك أولويتنا.
+        </p>
+      </div>
+
+      <!-- روابط مهمة -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">روابط مهمة</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none d-block mb-2">الرئيسية</a></li>
+          <li><a href="#" class="text-white text-decoration-none d-block mb-2">الخدمات</a></li>
+          <li><a href="#" class="text-white text-decoration-none d-block mb-2">الحرفيون</a></li>
+          <li><a href="#" class="text-white text-decoration-none d-block mb-2">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <!-- تواصل معنا -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">تواصل معنا</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i> +212 600 000 000</li>
+          <li class="mb-2"><i class="bi bi-envelope-fill me-2"></i> contact@khidmati.ma</li>
+          <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> المغرب، الدار البيضاء</li>
+        </ul>
+        <!-- أيقونات التواصل -->
+        <div class="mt-3">
+          <a href="#" class="text-white fs-5 me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white fs-5 me-3"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white fs-5 me-3"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-light" />
+
+    <div class="text-center mt-3 px-5"> <!-- أضفت الحشوة هنا أيضًا -->
+      <p class="mb-0">&copy; 2025 خدمتي - جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+  
+</body>
+</html>

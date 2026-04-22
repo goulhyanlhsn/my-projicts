@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>قائمة المشتريات</title>
+  <style>
+    :root{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --primary: #246bff;
+      --muted: #6b7280;
+      --danger: #ff6b6b;
+      --success: #34c759;
+      font-size: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--bg);
+      font-family: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#111827;
+      padding:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:920px;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* left: product form + list */
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .header h2{margin:0;font-size:18px}
+    .small{color:var(--muted); font-size:14px}
+
+    .form-row{
+      display:flex;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .form-row input[type="text"],
+    .form-row input[type="number"]{
+      flex:1;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6e9ee;
+      outline:none;
+      font-size:15px;
+      background:#fbfdff;
+    }
+    .form-row input[type="number"]{max-width:140px}
+
+    .btn {
+      padding:10px 12px;
+      border-radius:8px;
+      border:none;
+      background:var(--primary);
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    /* list */
+    .list {
+      margin-top:8px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      max-height:420px;
+      overflow:auto;
+      padding-right:6px;
+    }
+
+    .item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px;
+      border-radius:8px;
+      background:#fbfdff;
+      border:1px solid #eef2f6;
+    }
+
+    .item-left{display:flex; gap:12px; align-items:center}
+    .item-name{ font-weight:600; }
+    .item-price{ color:var(--muted); font-size:14px }
+
+    .btn-small{
+      border: none;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn-del{ background:var(--danger); color:white }
+    .btn-edit{ background:#f3f4f6; color:#111 }
+
+    /* right column: summary */
+    .summary{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      position:sticky;
+      top:20px;
+    }
+    .summary .card{padding:16px}
+    .total-row{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px}
+    .controls{display:flex;flex-direction:column;gap:10px}
+    .control-btn{padding:10px;border-radius:8px;border:none;cursor:pointer;background:#111827;color:#fff}
+
+    /* responsive */
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr; padding:0}
+      .summary{position:relative; top:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- left: form + list -->
+    <div class="card">
+      <div class="header">
+        <h2>🛒 أضف منتوج</h2>
+        <div class="small">أدخل الاسم و الثمن ثم اضغط "أضف"</div>
+      </div>
+
+      <div class="form-row" aria-label="form">
+        <input id="productName" type="text" placeholder="اسم المنتوج (مثال: تفاح)" />
+        <input id="productPrice" type="number" min="0" step="0.01" placeholder="الثمن" />
+        <button id="addProduct" class="btn">أضف</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #f0f2f5;margin:12px 0">
+
+      <h3 style="margin:6px 0 10px 0">🧾 لائحة المشتريات</h3>
+      <div id="productList" class="list" aria-live="polite">
+        <!-- عناصر المنتجات سيُضافون هنا بواسطة JS -->
+         <ul>
+          <li>
+            Creatine
+          </li>
+          <li>
+            300,00
+          </li>
+         </ul>
+      </div>
+    </div>
+
+    <!-- right: summary + controls -->
+    <div class="summary">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:13px;color:var(--muted)">المجموع الكلي</div>
+            <div id="total" style="font-weight:800;font-size:20px; margin-top:6px">0 درهم</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="margin:0 0 8px 0">خيارات</h4>
+        <div class="controls">
+          <button id="toggleColor" class="control-btn">غيّر اللون 🌈</button>
+          <button id="clearAll" class="control-btn" style="background:#ef4444">حذف الكل</button>
+        </div>
+      </div>
+
+      <div class="card" style="font-size:13px;color:var(--muted)">
+        <div><strong>ملاحظة:</strong> سيتم تخزين القائمة محلياً في المتصفح (localStorage).</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- هنا نضيف الجافاسكريبت (سأقدمه لاحقاً أو تدير نسخة جاهزة إذا بغيتي) -->
+  <script>
+    /* JS سيُضاف هنا لاحقاً:
+       - عناصر: #productName, #productPrice, #addProduct, #productList, #total, #toggleColor, #clearAll
+       - وظائف: addProduct(), renderList(), deleteProduct(id), calcTotal(), save/load من localStorage, color interval control
+    */
+  // عناصر DOM
+  const nameInput = document.getElementById('productName');
+  const priceInput = document.getElementById('productPrice');
+  const addBtn = document.getElementById('addProduct');
+  const productList = document.getElementById('productList');
+  const totalEl = document.getElementById('total');
+  const toggleColorBtn = document.getElementById('toggleColor');
+  const clearAllBtn = document.getElementById('clearAll');
+
+  // localStorage key
+  const STORAGE_KEY = 'shopping_list_v1';
+
+  // حالة التطبيق
+  let products = []; // كل عنصر { id, name, price }
+  let colorInterval = null;
+  let colorIndex = 0;
+  const colors = ['#FFEDD5','#FEF3C7','#D1FAE5','#DBEAFE','#FCE7F3','#FFF1F2']; // palette
+
+  // --- Helpers ---
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  }
+
+  function load() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    products = raw ? JSON.parse(raw) : [];
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  }
+
+  // --- Rendering ---
+  function render() {
+    productList.innerHTML = '';
+
+    if (products.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.opacity = '0.7';
+      empty.style.padding = '18px';
+      empty.textContent = 'لا توجد منتجات — أضف أول منتج!';
+      productList.appendChild(empty);
+      totalEl.textContent = '0 درهم';
+      return;
+    }
+
+    products.forEach(p => {
+      const item = document.createElement('div');
+      item.className = 'item';
+      item.dataset.id = p.id;
+
+      const left = document.createElement('div');
+      left.className = 'item-left';
+
+      const nameSpan = document.createElement('div');
+      nameSpan.className = 'item-name';
+      nameSpan.textContent = p.name;
+
+      const priceSpan = document.createElement('div');
+      priceSpan.className = 'item-price';
+      priceSpan.textContent = (Number(p.price) % 1 === 0) ? `${p.price} درهم` : `${Number(p.price).toFixed(2)} درهم`;
+
+      left.appendChild(nameSpan);
+      left.appendChild(priceSpan);
+
+      const right = document.createElement('div');
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn-small btn-del';
+      delBtn.textContent = 'حذف';
+      delBtn.setAttribute('aria-label', 'حذف المنتج');
+
+      right.appendChild(delBtn);
+
+      item.appendChild(left);
+      item.appendChild(right);
+
+      productList.appendChild(item);
+    });
+
+    updateTotal();
+  }
+
+  // حساب المجموع
+  function updateTotal() {
+    const total = products.reduce((sum, p) => sum + Number(p.price || 0), 0);
+    // عرض بصيغة درهم مع تفادي الأخطاء
+    totalEl.textContent = (Number(total) % 1 === 0) ? `${total} درهم` : `${total.toFixed(2)} درهم`;
+  }
+
+  // --- Operations ---
+  function addProduct() {
+    const name = nameInput.value.trim();
+    const price = priceInput.value.trim();
+
+    if (!name) {
+      alert('عطِ اسم المنتوج!');
+      nameInput.focus();
+      return;
+    }
+
+    if (price === '' || isNaN(price) || Number(price) < 0) {
+      alert('عطِ ثمن صالح (رقم >= 0)!');
+      priceInput.focus();
+      return;
+    }
+
+    const prod = { id: uid(), name, price: Number(price) };
+    products.unshift(prod); // نضيف للأمام باش اللي جديد يبان فالأعلى
+    save();
+    render();
+
+    // نظف الحقول
+    nameInput.value = '';
+    priceInput.value = '';
+    nameInput.focus();
+  }
+
+  function deleteProduct(id) {
+    products = products.filter(p => p.id !== id);
+    save();
+    render();
+  }
+
+  function clearAll() {
+    if (!confirm('واش متأكد بغيتي تحيد جميع المنتجات؟')) return;
+    products = [];
+    save();
+    render();
+  }
+
+  // --- Color toggle (start/stop interval) ---
+  function startColorCycle() {
+    if (colorInterval) return;
+    colorInterval = setInterval(() => {
+      document.body.style.background = colors[colorIndex % colors.length];
+      colorIndex++;
+    }, 2000); // كل 2 ثانية
+    toggleColorBtn.textContent = 'أوقف تبديل اللون';
+    toggleColorBtn.style.background = '#0ea5a3';
+  }
+
+  function stopColorCycle() {
+    if (!colorInterval) return;
+    clearInterval(colorInterval);
+    colorInterval = null;
+    toggleColorBtn.textContent = 'غيّر اللون 🌈';
+    toggleColorBtn.style.background = '#111827';
+  }
+
+  function toggleColor() {
+    if (colorInterval) stopColorCycle();
+    else startColorCycle();
+  }
+
+  // --- Events ---
+  addBtn.addEventListener('click', addProduct);
+
+  // إضافة عبر Enter على حقل الثمن أو الاسم
+  nameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addProduct();
+  });
+  priceInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addProduct();
+  });
+
+  // Event delegation للحذف
+  productList.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const li = btn.closest('.item');
+    if (!li) return;
+    const id = li.dataset.id;
+    if (btn.classList.contains('btn-del')) {
+      deleteProduct(id);
+    }
+  });
+
+  toggleColorBtn.addEventListener('click', toggleColor);
+  clearAllBtn.addEventListener('click', clearAll);
+
+  // --- Init on load ---
+  document.addEventListener('DOMContentLoaded', () => {
+    load();
+    render();
+  });
+</script>
+
+</body>
+</html>

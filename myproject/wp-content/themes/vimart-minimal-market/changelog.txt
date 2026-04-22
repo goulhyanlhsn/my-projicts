@@ -1,0 +1,25 @@
+== Changelog ==
+= 1.4.1 =
+* Released: April 11 2026
+- Fixed: Security — removed unauthenticated theme option override via URL query parameters
+- Fixed: Security — product per page form: nonce, safe redirect, validated per-page values
+
+= 1.4 =
+* Released: March 25 2026
+- Fixed: TGM Plugin Activation
+
+= 1.3 =
+* Released: February 03 2026
+- Updated: Product quantity
+
+= 1.2 =
+* Released: February 02 2026
+- Updated: Sercurity
+- Updated: Support HAPPY – Helpdesk Support Ticket System Plugin
+
+= 1.1 =
+* Released: January 06 2026
+- Updated: Keyboard navigation in mobile
+
+= 1.0 =
+* Released: October 23 2025

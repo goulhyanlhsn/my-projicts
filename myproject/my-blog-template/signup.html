@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - My Blog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">My Blog</div>
+    <div class="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="posts.html">Posts</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </div>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+  </nav>
+
+  <div class="blog">
+    <div class="signup-container">
+      <h1 class="blog-title">Create Account</h1>
+      
+      <div class="signup-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="signup-username" placeholder="Choose a username">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="signup-confirm" placeholder="Confirm password">
+        </div>
+        <button onclick="signUp()">Sign Up</button>
+        <div id="signup-status"></div>
+        <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2024 My Blog. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <style>
+    .signup-container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .signup-form {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e1e1e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .signup-form button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .signup-form button:hover {
+      transform: translateY(-2px);
+    }
+
+    #signup-status {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .success-msg {
+      background: #d4edda;
+      color: #155724;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .error-msg {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+
+    .login-link a {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <script>
+    function toggleNav() {
+      document.querySelector(".nav-menu").classList.toggle("active");
+    }
+
+    function signUp() {
+      const name = document.getElementById("signup-name").value.trim();
+      const username = document.getElementById("signup-username").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("signup-password").value;
+      const confirm = document.getElementById("signup-confirm").value;
+      const status = document.getElementById("signup-status");
+
+      if (!name || !username || !email || !password || !confirm) {
+        status.innerHTML = '<div class="error-msg">Please fill in all fields</div>';
+        return;
+      }
+
+      if (password.length < 6) {
+        status.innerHTML = '<div class="error-msg">Password must be at least 6 characters</div>';
+        return;
+      }
+
+      if (password !== confirm) {
+        status.innerHTML = '<div class="error-msg">Passwords do not match</div>';
+        return;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        status.innerHTML = '<div class="error-msg">Please enter a valid email</div>';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+
+      if (users.find(u => u.username === username)) {
+        status.innerHTML = '<div class="error-msg">Username already exists</div>';
+        return;
+      }
+
+      if (users.find(u => u.email === email)) {
+        status.innerHTML = '<div class="error-msg">Email already registered</div>';
+        return;
+      }
+
+      users.push({
+        name, username, email, password,
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      status.innerHTML = '<div class="success-msg">Account created! <a href="login.html">Login now</a></div>';
+      
+      document.getElementById("signup-name").value = "";
+      document.getElementById("signup-username").value = "";
+      document.getElementById("signup-email").value = "";
+      document.getElementById("signup-password").value = "";
+      document.getElementById("signup-confirm").value = "";
+    }
+  </script>
+</body>
+</html>

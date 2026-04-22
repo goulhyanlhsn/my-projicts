@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slider - My Blog</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo">My Blog</div>
+      <div class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="posts.html">Posts</a>
+        <a href="slider.html">Slider</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    </nav>
+
+    <div class="blog">
+      <div class="posts-slider">
+        <div class="slider-header">
+          <h2>Posts Slider</h2>
+          <button class="slider-new-btn" onclick="toggleSliderPostForm()">
+            + New Post
+          </button>
+        </div>
+        <div
+          class="slider-post-form"
+          id="slider-post-form"
+          style="display: none"
+        >
+          <input type="text" id="slider-post-title" placeholder="Post Title" />
+          <input
+            type="file"
+            id="slider-post-file"
+            accept="image/*"
+            onchange="previewSliderImage()"
+          />
+          <img
+            id="slider-img-preview"
+            style="
+              display: none;
+              width: 100px;
+              height: 60px;
+              object-fit: cover;
+              border-radius: 4px;
+            "
+          />
+          <input
+            type="text"
+            id="slider-post-image"
+            placeholder="Or Image URL"
+          />
+          <button onclick="addSliderPost()">Add to Slider</button>
+        </div>
+        <div class="slider-container">
+          <button class="slider-btn prev" onclick="slidePosts(-1)">
+            &#10094;
+          </button>
+          <div class="slider-wrapper">
+            <div id="slider-track" class="slider-track"></div>
+          </div>
+          <button class="slider-btn next" onclick="slidePosts(1)">
+            &#10095;
+          </button>
+        </div>
+        <div id="slider-dots" class="slider-dots"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2024 My Blog. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      let slideIndex = 0;
+
+      function slidePosts(dir) {
+        const track = document.getElementById("slider-track");
+        const slides = track.children;
+        if (slides.length === 0) return;
+        slideIndex += dir;
+        if (slideIndex < 0) slideIndex = slides.length - 1;
+        if (slideIndex >= slides.length) slideIndex = 0;
+        const width = slides[0].offsetWidth + 20;
+        track.style.transform = "translateX(" + -slideIndex * width + "px)";
+        updateDots();
+      }
+
+      function updateDots() {
+        const dots = document.querySelectorAll(".dot");
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === slideIndex);
+        });
+      }
+
+      window.goToSlide = function (index) {
+        slideIndex = index;
+        const track = document.getElementById("slider-track");
+        const slides = track.children;
+        if (slides.length === 0) return;
+        const width = slides[0].offsetWidth + 20;
+        track.style.transform = "translateX(" + -slideIndex * width + "px)";
+        updateDots();
+      };
+
+      function toggleSliderPostForm() {
+        const form = document.getElementById("slider-post-form");
+        form.style.display = form.style.display === "none" ? "block" : "none";
+      }
+
+      function loadSliderPosts() {
+        const posts = JSON.parse(localStorage.getItem("slider_posts") || "[]");
+        const track = document.getElementById("slider-track");
+        const dots = document.getElementById("slider-dots");
+        if (posts.length === 0) {
+          track.innerHTML =
+            '<div class="slide"><div class="slide-no-img">No posts</div></div>';
+          return;
+        }
+        track.innerHTML = posts
+          .map(
+            (p, i) => `
+        <div class="slide">
+          ${p.image ? `<img src="${p.image}" alt="${p.title}">` : `<div class="slide-no-img">No Image</div>`}
+          <div class="slide-content">
+            <h3>${p.title}</h3>
+            <button class="slide-delete-btn" onclick="deleteSliderPost(${i})">Delete</button>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        dots.innerHTML = posts
+          .map(
+            (_, i) =>
+              `<span class="dot ${i === 0 ? "active" : ""}" onclick="goToSlide(${i})"></span>`,
+          )
+          .join("");
+      }
+
+      function deleteSliderPost(index) {
+        const posts = JSON.parse(localStorage.getItem("slider_posts") || "[]");
+        posts.splice(index, 1);
+        localStorage.setItem("slider_posts", JSON.stringify(posts));
+        slideIndex = 0;
+        loadSliderPosts();
+      }
+
+      function addSliderPost() {
+        const title = document.getElementById("slider-post-title").value.trim();
+        const image = document.getElementById("slider-post-image").value.trim();
+        if (!title) return;
+        const posts = JSON.parse(localStorage.getItem("slider_posts") || "[]");
+        posts.unshift({ title, image, date: new Date().toLocaleString() });
+        localStorage.setItem("slider_posts", JSON.stringify(posts));
+        document.getElementById("slider-post-title").value = "";
+        document.getElementById("slider-post-image").value = "";
+        document.getElementById("slider-post-file").value = "";
+        document.getElementById("slider-img-preview").style.display = "none";
+        loadSliderPosts();
+      }
+
+      function previewSliderImage() {
+        const file = document.getElementById("slider-post-file").files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById("slider-post-image").value =
+              e.target.result;
+            const preview = document.getElementById("slider-img-preview");
+            preview.src = e.target.result;
+            preview.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function toggleNav() {
+        document.querySelector(".nav-menu").classList.toggle("active");
+      }
+
+      loadSliderPosts();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+table, th, td {
+  border:1px solid black;
+}
+</style>
+<body>
+  <table style="width:40%;margin-top: 25%;margin-left: 30%;" id="myTable">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Year</th>
+  </tr>
+ 
+  
+</table>
+
+    
+</body>
+<script>
+let table = [
+    //Objct 1
+
+    { Name: "John",
+      Age: 24, 
+      Year: 2020 
+    },
+
+    //Objct 2
+
+    { Name: "Jane",
+      Age: 22, 
+      Year: 2019 
+    },
+
+    //Objct 3       
+
+    { Name: "Jim", 
+      Age: 26,
+      Year: 2021 
+    },
+
+    //Objct 4
+
+    { Name: "khalid",
+      Age: 29, 
+      Year: 2020 
+    },       
+
+    
+
+  
+]
+ //console.log(table[0].Age);
+    let myTable = document.getElementById("myTable");
+    for(let i = 0; i < table.length; i++){
+     let rust = `<tr>
+        <td>${table[i].Name}</td>
+        <td>${table[i].Age}</td>
+        <td>${table[i].Year}</td>
+      </tr>`;
+        
+          myTable.innerHTML += rust;  
+    }
+     
+
+</script>
+</html>

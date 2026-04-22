@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XLAZ — Header</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome (for icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --accent: #f7b500; /* أصفر/برتقالي زي التصميم */
+        --muted: #6b7a7f;
+        --card: #f6f6f7;
+        --dark: #2f3b3d;
+        --radius: 18px;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: var(--bg);
+        font-family:
+          "Tajawal",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial;
+        color: var(--dark);
+        -webkit-font-smoothing: antialiased;
+      }
+      .brand {
+        font-family: "Permanent Marker", cursive;
+        font-size: 40px;
+        color: #86e660;
+        letter-spacing: 2px;
+        text-decoration: none;
+      }
+      .brand:hover {
+        transform: rotate(0deg) scale(1.1);
+        transition: 0.3s;
+      }
+
+      /* ---------- Top bar / Navbar (mobile + desktop) ---------- */
+      .topbar {
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 2px;
+        font-size: 20px;
+        padding-right: 127px;
+      }
+      .hamburger {
+        font-size: 22px;
+        background: none;
+        border: none;
+      }
+
+      /* Desktop nav (hidden on small) */
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 60px;
+      }
+      @media (min-width: 992px) {
+        .topbar {
+          padding: 18px 56px;
+        }
+
+        .desktop-nav {
+          display: flex;
+        }
+        .hamburger {
+          display: none;
+        }
+        .brand {
+          font-size: 26px;
+        }
+      }
+
+      /* ---------- Responsive for desktop: grid layout ---------- */
+
+      @media (max-width: 768px) {
+        header {
+          position: fixed;
+          top: 0;
+          width: 100%;
+          z-index: 9999;
+          background: #fff;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+          padding-top: 85px;
+        }
+      }
+
+      .desktop-nav a {
+        color: var(--dark);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      /* small fixes */
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* tiny icon style */
+      .icon-circle {
+        width: 42px;
+        height: 42px;
+        background: #fff;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        cursor: pointer;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        box-shadow: 0 6px 18px rgba(10, 20, 30, 0.03);
+      }
+
+      .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 16px;
+        left: 16px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+        padding: 10px;
+        animation: slideDown 0.3s ease;
+        z-index: 999;
+      }
+
+      .mobile-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        font-weight: 800;
+        color: #111;
+        text-decoration: none;
+        transition: 0.25s;
+      }
+
+      .mobile-link i {
+        width: 26px;
+        height: 26px;
+        background: #f7b50020;
+        color: #f7b500;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      .mobile-link:hover {
+        background: #f7b50015;
+        transform: translateX(-4px);
+      }
+
+      /* animation */
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* CART MODAL STYLES */
+      .cart-modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 9999;
+      }
+      .cart-panel {
+        width: 92%;
+        max-width: 520px;
+        background: #fff;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 24px 60px rgba(10, 20, 30, 0.25);
+        max-height: 88vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .cart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .cart-items {
+        margin-top: 12px;
+        overflow: auto;
+        padding-right: 6px;
+        flex: 1;
+      }
+      .cart-item {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 6px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #fff, #fbfbfb);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        margin-bottom: 10px;
+      }
+      .thumb {
+        width: 64px;
+        height: 54px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        padding: 4px 8px;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .remove-btn {
+        background: transparent;
+        border: 0;
+        color: #c33;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .cart-footer {
+        margin-top: 12px;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        padding-top: 14px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .total {
+        font-weight: 800;
+        font-size: 18px;
+        color: #111;
+      }
+      .checkout-btn {
+        background: #ffc107;
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 0;
+        font-weight: 800;
+        cursor: pointer;
+        display: block;
+        margin: 15px auto;
+        text-align: center;
+      }
+      .empty {
+        text-align: center;
+        padding: 40px 10px;
+        color: #7b7b7b;
+      }
+
+      /* Order Form Styles */
+      .order-form-container {
+        padding: 20px;
+      }
+
+      .order-form-container h3 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .order-form-container .form-group {
+        margin-bottom: 15px;
+      }
+
+      .order-form-container label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+        text-align: right;
+      }
+
+      .order-form-container input,
+      .order-form-container textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: "Tajawal", sans-serif;
+        font-size: 14px;
+        text-align: right;
+      }
+
+      .order-form-container input:focus,
+      .order-form-container textarea:focus {
+        outline: none;
+        border-color: #f7b500;
+        box-shadow: 0 0 0 2px rgba(247, 181, 0, 0.2);
+      }
+
+      .order-form-container button[type="submit"] {
+        background: #25d366;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .order-form-container button[type="submit"]:hover {
+        background: #1da851;
+      }
+
+      .mt-3 {
+        margin-top: 1rem;
+      }
+      .w-100 {
+        width: 100%;
+      }
+
+      .cart-btn {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .cart-btn i {
+        font-size: 18px;
+        color: #000;
+      }
+
+      #cartCount {
+        position: absolute;
+        top: -6px;
+        left: 24px;
+        background: #f7b500;
+        color: #000;
+        font-size: 12px;
+        font-weight: 800;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* iPad فقط */
+      @media only screen and (min-width: 768px) and (max-width: 1024px) and (-webkit-min-device-pixel-ratio: 2) {
+        #btn {
+          padding-right: 332px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header / Topbar -->
+    <header class="topbar">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <button class="hamburger" id="menuBtn">
+          <i class="fa fa-bars"></i>
+        </button>
+        <a href="index.php" class="brand" id="btn">XLAZ</a>
+      </div>
+
+      <!-- desktop nav -->
+      <nav class="desktop-nav">
+        <a href="index.php">رئيسية</a>
+        <a href="#section-title">مونتجتنا</a>
+        <a href="about.php">شكون حنا</a>
+        <a href="contact.php">عيط لينا</a>
+      </nav>
+
+      <!-- Cart button (put after header include) -->
+      <div style="display: flex; justify-content: flex-end; padding: 0 18px">
+        <div
+          class="icon-circle cart-btn"
+          role="button"
+          title="سلة المشتريات"
+          onclick="openCart()"
+        >
+          <i class="fa fa-shopping-bag"></i>
+          <span id="cartCount" class="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="index.php" class="mobile-link">
+        <i class="fa fa-home"></i>
+        <span>الرئيسية</span>
+      </a>
+
+      <a href="#section-title" class="mobile-link">
+        <i class="fa fa-bread-slice"></i>
+        <span>مونتجتنا</span>
+      </a>
+
+      <a href="about.php" class="mobile-link">
+        <i class="fa fa-circle-info"></i>
+        <span>شكون حنا</span>
+      </a>
+
+      <a href="contact.php" class="mobile-link">
+        <i class="fa fa-phone"></i>
+        <span>عيط لينا</span>
+      </a>
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cartModal" class="cart-modal" style="display: none">
+      <div class="cart-panel" onclick="event.stopPropagation()">
+        <div class="cart-header">
+          <h3>سلة المشتريات</h3>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <button id="clearCartBtn" class="remove-btn" title="فرّغ السلة">
+              فرّغ
+            </button>
+            <button
+              id="closeCart"
+              class="remove-btn"
+              aria-label="غلق السلة"
+              style="font-size: 22px"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div id="cartItems" class="cart-items" tabindex="0">
+          <div class="empty">السلة فارغة حاليا.</div>
+        </div>
+
+        <div class="cart-footer">
+          <div class="total">المجموع: <span id="cartTotal">0.00 DH</span></div>
+          <button class="checkout-btn" onclick="openOrderForm()">
+            Commander DB
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div id="orderModal" class="cart-modal" onclick="closeOrderForm()">
+      <div class="cart-panel" onclick="event.stopPropagation()">
+        <div class="order-form-container">
+          <h3>معلومات الطلب</h3>
+
+          <div class="form-group">
+            <label for="clientName">الاسم الكامل</label>
+            <input
+              type="text"
+              id="clientName"
+              placeholder="أدخل اسمك الكامل"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="clientPhone">رقم الهاتف</label>
+            <input
+              type="tel"
+              id="clientPhone"
+              placeholder="أدخل رقم هاتفك"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="clientAddress">العنوان</label>
+            <textarea
+              id="clientAddress"
+              rows="3"
+              placeholder="أدخل عنوانك بالتفصيل"
+              required
+            ></textarea>
+          </div>
+
+          <button
+            type="button"
+            class="checkout-btn"
+            onclick="sendOrderViaWhatsApp()"
+          >
+            <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
+          </button>
+
+          <button
+            type="button"
+            class="remove-btn mt-3 w-100"
+            onclick="closeOrderForm()"
+          >
+            إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS and small custom script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      menuBtn &&
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.style.display =
+            mobileMenu.style.display === "none" ? "block" : "none";
+        });
+
+      // Simple: close mobile menu when clicking a nav link
+      mobileMenu.addEventListener("click", (e) => {
+        if (e.target.tagName === "A") mobileMenu.style.display = "none";
+      });
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+      }
+
+      // Cart System Functions (Available globally)
+      const CART_KEY = "xlaz_cart_v1";
+
+      function readCart() {
+        try {
+          const s = localStorage.getItem(CART_KEY);
+          return s ? JSON.parse(s) : [];
+        } catch (e) {
+          console.error(e);
+          return [];
+        }
+      }
+      function writeCart(c) {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(c));
+          renderCartBadge();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      let cart = readCart();
+
+      function renderCartBadge() {
+        const totalQty = cart.reduce((s, it) => s + (it.qty || 0), 0);
+        const cartCountEl = document.getElementById("cartCount");
+        if (cartCountEl) cartCountEl.textContent = totalQty;
+      }
+
+      function openCart() {
+        const modal = document.getElementById("cartModal");
+        if (modal) {
+          modal.style.display = "flex";
+          renderCart();
+        }
+      }
+
+      // Initialize cart badge on page load
+      document.addEventListener("DOMContentLoaded", () => {
+        cart = readCart();
+        renderCartBadge();
+      });
+
+      // Cart helper functions
+      function fmt(v) {
+        return Number(v).toFixed(2) + " DH";
+      }
+      function calcTotal() {
+        return cart.reduce((s, i) => s + i.price * (i.qty || 0), 0);
+      }
+      function escapeHtml(str) {
+        return String(str).replace(
+          /[&<>"']/g,
+          (s) =>
+            ({ "&": "&amp;", "<": "<", ">": ">", '"': '"', "'": "&#39;" })[s],
+        );
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((i) => i.id !== id);
+        writeCart(cart);
+        renderCart();
+      }
+
+      function changeQty(id, delta) {
+        const idx = cart.findIndex((i) => i.id === id);
+        if (idx === -1) return;
+        cart[idx].qty = (cart[idx].qty || 0) + delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        writeCart(cart);
+        renderCart();
+      }
+
+      function clearCart() {
+        cart = [];
+        writeCart(cart);
+        renderCart();
+      }
+
+      function closeCart() {
+        const modal = document.getElementById("cartModal");
+        if (modal) modal.style.display = "none";
+      }
+
+      function renderCart() {
+        renderCartBadge();
+        const cartItemsEl = document.getElementById("cartItems");
+        const cartTotalEl = document.getElementById("cartTotal");
+
+        if (!cartItemsEl) return;
+        if (cart.length === 0) {
+          cartItemsEl.innerHTML = `<div class="empty">السلة فارغة حاليا.</div>`;
+          if (cartTotalEl) cartTotalEl.textContent = fmt(0);
+          return;
+        }
+        cartItemsEl.innerHTML = "";
+        cart.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div class="thumb"><img src="${item.image || "harcha.png"}" alt="${escapeHtml(item.name)}"></div>
+        <div style="text-align:right;">
+          <div style="font-weight:800">${escapeHtml(item.name)}</div>
+          <div style="color:#7b7b7b;margin-top:6px">${fmt(item.price)}</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;">
+        <div class="qty-controls" data-id="${item.id}">
+          <button class="dec">−</button>
+          <div class="qty">${item.qty}</div>
+          <button class="inc">+</button>
+        </div>
+        <button class="remove-btn" data-id="${item.id}">حذف</button>
+      </div>
+    `;
+          cartItemsEl.appendChild(div);
+        });
+
+        if (cartTotalEl) cartTotalEl.textContent = fmt(calcTotal());
+
+        // attach events
+        cartItemsEl.querySelectorAll(".qty-controls").forEach((ctrl) => {
+          const id = ctrl.dataset.id;
+          ctrl.querySelector(".dec").onclick = () => changeQty(id, -1);
+          ctrl.querySelector(".inc").onclick = () => changeQty(id, +1);
+        });
+        cartItemsEl
+          .querySelectorAll(".remove-btn")
+          .forEach(
+            (btn) => (btn.onclick = () => removeFromCart(btn.dataset.id)),
+          );
+      }
+
+      // Add event listeners for cart buttons
+      document.addEventListener("DOMContentLoaded", () => {
+        cart = readCart();
+        renderCartBadge();
+
+        // Add click events for cart controls
+        const closeCartBtn = document.getElementById("closeCart");
+        const clearCartBtn = document.getElementById("clearCartBtn");
+        const cartModal = document.getElementById("cartModal");
+
+        if (closeCartBtn) closeCartBtn.addEventListener("click", closeCart);
+        if (clearCartBtn)
+          clearCartBtn.addEventListener("click", () => {
+            if (cart.length && confirm("واش باغي تفرّغ السلة؟")) clearCart();
+          });
+        if (cartModal)
+          cartModal.addEventListener("click", (e) => {
+            if (e.target === cartModal) closeCart();
+          });
+      });
+
+      // Make functions globally available
+      window.addToCart = function (product) {
+        if (!product || !product.id) return;
+        const idx = cart.findIndex((i) => i.id === product.id);
+        if (idx > -1) {
+          cart[idx].qty = (cart[idx].qty || 0) + (product.qty || 1);
+        } else {
+          cart.push({ ...product, qty: product.qty || 1 });
+        }
+        writeCart(cart);
+        renderCart();
+      };
+
+      window.openCart = openCart;
+      window.closeCart = closeCart;
+
+      // Order Form Functions
+      function openOrderForm() {
+        if (cart.length === 0) {
+          alert("السلة فارغة. أضف منتجات أولاً قبل الطلب.");
+          return;
+        }
+        const orderModal = document.getElementById("orderModal");
+        if (orderModal) {
+          orderModal.style.display = "flex";
+        }
+      }
+
+      function closeOrderForm() {
+        const orderModal = document.getElementById("orderModal");
+        if (orderModal) {
+          orderModal.style.display = "none";
+        }
+      }
+
+      function sendOrderViaWhatsApp() {
+        const name = document.getElementById("clientName").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
+        const address = document.getElementById("clientAddress").value.trim();
+
+        // التحقق من البيانات
+        if (!name || !phone || !address) {
+          alert("الرجاء تعبئة جميع الحقول المطلوبة");
+          return;
+        }
+
+        // إنشاء رسالة الطلب
+        let message = `🎉 *طلب جديد من موقع XLAZ* 🎉\n\n`;
+        message += `👤 *اسم العميل:* ${name}\n`;
+        message += `📞 *رقم الهاتف:* ${phone}\n`;
+        message += `📍 *العنوان:* ${address}\n\n`;
+        message += `🛒 *تفاصيل الطلب:*\n`;
+        message += `────────────────\n`;
+
+        cart.forEach((item, index) => {
+          const totalPrice = item.price * item.qty;
+          message += `${index + 1}. ${item.name}\n`;
+          message += `   الكمية: ${item.qty}\n`;
+          message += `   السعر: ${item.price.toFixed(2)} درهم\n`;
+          message += `   الإجمالي: ${totalPrice.toFixed(2)} درهم\n`;
+          message += `────────────────\n`;
+        });
+
+        const grandTotal = calcTotal();
+        message += `💰 *المجموع الكلي:* ${grandTotal.toFixed(2)} درهم\n\n`;
+        message += `🕒 *وقت الطلب:* ${new Date().toLocaleString("ar-MA")}\n`;
+
+        // ترميز الرسالة للرابط
+        const encodedMessage = encodeURIComponent(message);
+
+        // رقم واتساب من الفوتر
+        const whatsappNumber = "212719358930";
+
+        // إنشاء رابط واتساب
+        const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+        // فتح رابط واتساب في نافذة جديدة
+        window.open(whatsappURL, "_blank");
+
+        // إغلاق النموذج ومسح البيانات
+        closeOrderForm();
+        document.getElementById("clientName").value = "";
+        document.getElementById("clientPhone").value = "";
+        document.getElementById("clientAddress").value = "";
+
+        // مسح السلة بعد إرسال الطلب
+        clearCart();
+
+        // رسالة تأكيد
+        setTimeout(() => {
+          alert(
+            "تم فتح تطبيق واتساب مع تفاصيل طلبك. الرجاء إرسال الرسالة لتأكيد الطلب.",
+          );
+        }, 500);
+      }
+
+      // Make order functions globally available
+      window.openOrderForm = openOrderForm;
+      window.closeOrderForm = closeOrderForm;
+      window.sendOrderViaWhatsApp = sendOrderViaWhatsApp;
+    </script>
+  </body>
+</html>

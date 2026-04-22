@@ -1,0 +1,789 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: VIMart - Minimal Market\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-11 09:36+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.0; wp-6.8.3; php-8.1.25\n"
+"X-Domain: vimart-minimal-market"
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/woocommerce/single-product/rating.php:39
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:180
+msgid "404 Not Found"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:94
+msgid "Add widgets here to appear in your blog sidebar."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:109
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:114
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:119
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:124
+msgid "Add widgets here to appear in your footer."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:99
+msgid "Add widgets here to appear in your shop sidebar."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:104
+msgid "Add widgets here to appear in your single product sidebar."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:181
+msgid "Archives"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:830
+msgid "Blog"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:839
+msgid "Blog Sidebar Layout"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:823
+msgid "Blog/Post"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:184
+msgid "Body Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:141
+msgid "Body Font Family"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:152
+msgid "Body Font Size (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:167
+msgid "Body Line Height"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:178
+msgctxt "breadcrumbs aria label"
+msgid "Breadcrumbs"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-desktop.php:84
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-mobile.php:70
+msgid "Browse All Categories"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:177
+msgid "Browse:"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/index.php:56
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/single.php:51
+msgid "By:"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:166
+msgid "Cart"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/elementor/category.php:39
+msgid "Category"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-desktop.php:106
+msgid "Close"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/index.php:65
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/single.php:60
+msgid "Comment"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:36
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/index.php:65
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/single.php:60
+msgid "Comments"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:58
+msgid "Comments are closed."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:690
+msgid "Contact Phone Number"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:681
+msgid "Contact Title"
+msgstr ""
+
+#. %s: Name of current post
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/single.php:93
+#, php-format
+msgid "Continue reading %s"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:793
+msgid "Copyright"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/meta-box.php:19
+msgid "Custom Page Options"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:625
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:973
+msgctxt "daily archives date format"
+msgid "j"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/one-click-demo-import.php:49
+msgid "Demo"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/functions.php:125
+msgid "Edit"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:20
+msgid "Email*"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:778
+msgid "Enable Footer Social"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:666
+msgid "Enable Header Social"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:857
+msgid "Enable Post Shares"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:941
+msgid "Enable Product Fullwidth"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:932
+msgid "Enable Product Shares"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:915
+msgid "Enable Shop Fullwidth"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/404.php:16
+msgid "Error 404 Not Found"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/meta-box.php:67
+msgid "Extra Page Class"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/share-button.php:18
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/share-button.php:19
+msgid "Facebook"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:614
+msgid "Facebook URL"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:314
+msgid "Filter"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:716
+msgid "Footer"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/elementor/category.php:25
+msgid "General"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/content-none.php:8
+msgid "Get started here"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:250
+msgid "H1 Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:207
+msgid "H1 Font Family"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:218
+msgid "H1 Font Size (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:233
+msgid "H1 Line Height"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:316
+msgid "H2 Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:273
+msgid "H2 Font Family"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:284
+msgid "H2 Font Size (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:299
+msgid "H2 Line Height"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:382
+msgid "H3 Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:339
+msgid "H3 Font Family"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:350
+msgid "H3 Font Size (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:365
+msgid "H3 Line Height"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:448
+msgid "H4 Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:405
+msgid "H4 Font Family"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:416
+msgid "H4 Font Size (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:431
+msgid "H4 Line Height"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:514
+msgid "H5 Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:471
+msgid "H5 Font Family"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:482
+msgid "H5 Font Size (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:497
+msgid "H5 Line Height"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:580
+msgid "H6 Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:537
+msgid "H6 Font Family"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:548
+msgid "H6 Font Size (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:563
+msgid "H6 Line Height"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:649
+msgid "Header"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:119
+msgid "Header Logo Mobile Width (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:103
+msgid "Header Logo Width (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-user.php:23
+#, php-format
+msgid "Hi %s"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/footer.php:28
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:179
+msgid "Home"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/404.php:19
+msgid "Home page"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:608
+msgctxt "hour archives time format"
+msgid "g a"
+msgstr ""
+
+#. Author URI of the theme
+msgid "https://villatheme.com/"
+msgstr ""
+
+#. URI of the theme
+msgid "https://villatheme.com/extensions/vimart-minimal-market/"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:618
+msgid "Instagram URL"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/content-none.php:14
+msgid ""
+"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
+"searching can help."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/page-title.php:12
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/page-title.php:27
+msgid "Latest Posts"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:28
+msgid "Leave a comment"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:30
+msgid "Left Sidebar"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:630
+msgid "LinkedIn URL"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:728
+msgid "Logo"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:755
+msgid "Logo Mobile Width (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:740
+msgid "Logo Width (Unit px)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:599
+msgid "Main Color"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/woocommerce/global/quantity-input.php:36
+msgid "minus"
+msgstr ""
+
+#. Minute archive title. %s is the minute time format.
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:187
+#, php-format
+msgid "Minute %s"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:576
+msgctxt "minute and hour archives time format"
+msgid "g:i a"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:592
+msgctxt "minute archives time format"
+msgid "i"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:624
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:675
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:970
+msgctxt "monthly archives date format"
+msgid "F"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:19
+msgid "Name*"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:493
+msgid "New"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:54
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:390
+msgid "Next"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:32
+msgid "No Sidebar"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/content-none.php:1
+msgid "Nothing Found"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:906
+msgid "Number Of Products On Shop Page "
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:538
+msgid "Off"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/page.php:40
+msgid "Page"
+msgstr ""
+
+#. %s is the page number.
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:185
+#, php-format
+msgid "Page %s"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/page.php:36
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/single.php:98
+msgid "Pages:"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:813
+msgid "Payment"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/footer.php:77
+msgid "Payment methods"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/share-button.php:54
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/share-button.php:55
+msgid "Pinterest"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:622
+msgid "Pinterest URL"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/elementor/category.php:66
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:427
+msgid "placeholder"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/searchform.php:16
+msgctxt "placeholder"
+msgid "Your search here&hellip;"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/woocommerce/global/quantity-input.php:53
+msgid "plus"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:848
+msgid "Post"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:27
+msgid "Post a comment"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:866
+msgid "Post Sidebar Layout"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:53
+msgid "Prev"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:389
+msgid "Previous"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:78
+msgid "Primary Menu"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:923
+msgid "Product"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/woocommerce/global/quantity-input.php:44
+msgctxt "Product quantity input tooltip"
+msgid "Qty"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:894
+msgid "Products Newness (Days)"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:657
+msgid "Promote Text"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/woocommerce/global/quantity-input.php:30
+msgid "Quantity:"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/index.php:79
+msgid "Read more"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/content-none.php:6
+msgid "Ready to publish your first post?"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:31
+msgid "Right Sidebar"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/searchform.php:18
+msgid "Search"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-search.php:10
+msgid "Search for products"
+msgstr ""
+
+#. %s is the search query. The HTML entities are opening and closing curly quotes.
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:183
+#, php-format
+msgid "Search results for &#8220;%s&#8221;"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/page-title.php:19
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/page-title.php:34
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-search.php:15
+msgid "Search..."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:295
+msgid "Share:"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:708
+msgid "Shipping Text"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:699
+msgid "Shipping Title"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:882
+msgid "Shop"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:875
+msgid "Shop/Product"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-desktop.php:107
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-desktop.php:108
+msgid "Show All"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/woocommerce.php:356
+msgid "Showing:"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/meta-box.php:59
+msgid "Sidebar"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/meta-box.php:51
+msgid "Sidebar Layout"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-user.php:23
+msgid "Sign Up/Sign In"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/header.php:27
+msgid "Skip to content"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:769
+msgid "Slogan"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:609
+msgid "Social"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/content-none.php:11
+msgid ""
+"Sorry, but nothing matched your search terms. Please try again with some "
+"different keywords."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/single.php:113
+msgid "Tags: "
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/share-button.php:30
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/share-button.php:31
+msgid "Twitter"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:133
+msgid "Typography"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/template-parts/header-user.php:14
+msgid "User"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:87
+msgid "Value must be between 1 and 3."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:78
+msgid "Value must be between 10 and 40."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:69
+msgid "Value must be between 50 and 300."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:60
+msgid "Value must be greater than 0."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:79
+msgid "Vertical Menu"
+msgstr ""
+
+#. Author of the theme
+msgid "VillaTheme"
+msgstr ""
+
+#. Name of the theme
+msgid "VIMart - Minimal Market"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable/elementor.php:33
+msgid "Vimart Minimal Market"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/elementor/category.php:9
+msgid "Vimart Minimal Market: Category"
+msgstr ""
+
+#. Description of the theme
+msgid ""
+"VIMart – Minimal Market is a modern and flexible WordPress theme designed "
+"for online stores. The theme comes with multiple pre-built presets and "
+"layout options, allowing users to create a variety of homepage designs "
+"easily. With the drag-and-drop homepage layout manager, you can customize "
+"and build unique homepages without any coding knowledge. VIMart also "
+"features an AJAX-powered shopping cart, providing a smooth and modern "
+"shopping experience for customers, while full compatibility with Elementor "
+"allows you to design attractive, dynamic, and highly customizable pages. "
+"Optimized for performance and fully responsive, VIMart ensures your online "
+"store looks great on all devices, making it a perfect choice for both "
+"beginners and experienced web creators who want to build a professional and "
+"visually appealing e-commerce website."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/404.php:18
+msgid ""
+"We're sorry but the page you are looking for does not exist. You could "
+"return to "
+msgstr ""
+
+#. Weekly archive title. %s is the week date format.
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:189
+#, php-format
+msgid "Week %s"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:649
+msgctxt "weekly archives date format"
+msgid "W"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:92
+msgid "Widget Blog"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:107
+msgid "Widget Footer 1"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:112
+msgid "Widget Footer 2"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:117
+msgid "Widget Footer 3"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:122
+msgid "Widget Footer 4"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:102
+msgid "Widget Product"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/pluggable.php:97
+msgid "Widget Shop"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:623
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:648
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:674
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:697
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/libraries/breadcrumbs.php:967
+msgctxt "yearly archives date format"
+msgid "Y"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:669
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:781
+#, php-format
+msgid "You can edit social links <a href=\"%s\">here</a>."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/comments.php:22
+msgid "Your comment"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/functions.php:118
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:626
+msgid "YouTube URL"
+msgstr ""
+
+#: D:/Theme/theme-2025/themes/vimart-minimal-market/vimart-minimal-market/includes/theme-option.php:796
+#, php-format
+msgid ""
+"{current_year}: Current Year (%1$s) <br> {site_title}: Site Title (%2$s)"
+msgstr ""

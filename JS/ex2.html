@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <p id="ppp">lahssn</p>
+<button id="colorBtn">كبر النص</button>
+
+<script>
+  let text = document.getElementById("ppp");
+  let btn = document.getElementById("colorBtn");
+  let size = 16; // الحجم المبدئي بالبكسل
+
+  btn.addEventListener("click", function() {
+    size += 2; // نزيد 2px كل مرة
+    text.style.fontSize = size + "px";
+  });
+</script>
+
+</body>
+
+
+ <script>
+
+
+ /*let counter = 0;
+
+let interval = setInterval(() => {
+  counter++;
+  console.log("العدّاد:", counter);
+
+  if (counter === 10) {
+    clearInterval(interval); // توقف العدّاد
+    console.log("انتهى العدّاد!");
+
+    // بعد ثانيتين طبع رسالة
+    setTimeout(() => {
+      console.log("تم الإيقاف بعد ثانيتين.");
+    }, 2000);
+  }
+}, 1000);
+
+
+    
+
+
+    
+    let form = document.getElementById("btn")
+            let rst = document.getElementById("result")
+                    let ins = document.getElementById("ins")
+
+    form.addEventListener("click" , function(){
+        rst.innerHTML = 
+    })
+
+
+
+    let msg = document.getElementById("btn")
+        let rst = document.getElementById("result")
+
+        msg.addEventListener("click" , function(){
+            rst.innerHTML = "oooooooooooooooopla"
+        })
+
+        
+
+    let msg = document.getElementById("aa")
+    msg.innerHTML = "coco hassn"
+    msg.style.color = "red"
+    msg.style.background = "green"
+    
+    const users = ["lhsng", "kdh", "dldnjs", "dldnjs2"];
+
+    
+   users.forEach(function(user) {
+        console.log("HY "+user);
+    });
+     
+
+    users.forEach(name => console.log("Hi " + name));
+
+
+
+    let name = "lhsn";
+    let age = 23;
+    let dev = true;
+
+    console.log(`My name is ${name}. I'm ${age} years old. Developer: ${dev}`);
+
+
+
+    function sayhello(name){
+        console.log("Hello " + name);
+    }
+    sayhello("lhsn");
+
+
+   function plus(a, b){
+        return a * b;
+   }
+    console.log(plus(5,3));
+
+   const isAdult = (age) => age >= 18;
+
+console.log(isAdult(20)); // true
+console.log(isAdult(16)); // false
+
+
+
+ let fruits = ["apple", "banana", "orange"];
+    console.log(fruits[0]); // apple
+    console.log(fruits[2]); // orange
+     fruits.push("mong")
+         console.log(fruits[3]); // orange
+        fruits.pop()
+        console.log(fruits);
+        fruits.shift()
+        console.log(fruits);
+        fruits.unshift("watermelon")
+        console.log(fruits);
+        console.log(fruits.length);
+        console.log(fruits);
+
+
+
+        let friends = ["Ahmed", "Sara", "Youssef", "Omar", "Hassan"];
+// طبع أول واحد وآخر واحد
+        console.log(friends[0]);
+        console.log(friends[friends.length - 1]);
+
+
+
+    let me ={
+        name: "L7sne",
+        age: 23,
+        work: "Dev",
+        Siti: "Morocco"
+    }
+
+    console.log("My name is " + me.name + "and I'm " + me.age + " years old. I work as a " + me.work + " in " + me.Siti);
+
+    let users = [
+        { name: "Hassan", age: 23 },
+        { name: "Sara", age: 17 },
+        { name: "Adil", age: 30 },
+        { name: "Mouna", age: 19 }
+    ];
+
+   // let test = (age) => age >= 18
+
+console.log(users.filter(user => user.age >= 18));    
+
+   
+ let names = ["hassan", "sara", "adil"];
+
+let capitalized = names.map(function(name) {
+    // ناخدو أول حرف ونخليه كبير + نزيدو عليه الباقي ديال الكلمة
+    return name.charAt(0).toUpperCase() + name.slice(1);
+}
+);
+
+console.log(capitalized); 
+
+
+  let prices = [10, 25, 30, 50];
+   
+  let result = prices.map(function(pri) {
+    return pri * 1.2
+  });
+
+  console.log(result)
+
+
+  let prices = [10, 25, 30, 50];
+ 
+  let rsult = prices.map(pri =>  pri * 1.2 )
+
+  console.log(rsult)
+
+
+
+let fruits = ["apple", "banana", "orange"];
+
+let UpFruits = fruits.map(function(frt){
+
+    return frt.toUpperCase() 
+})
+
+console.log(UpFruits)
+
+
+
+let ages = [12, 18, 25, 30, 15, 40];
+
+let bigAge = ages.filter(function(ag){
+
+    return ag > 18
+})
+
+console.log(bigAge)
+
+
+
+let channels = [
+    { name: "CodeMaster", subscribers: 5000, category: "education" },
+    { name: "FunVlog", subscribers: 2000, category: "vlog" },
+    { name: "GamerZone", subscribers: 8000, category: "gaming" },
+    { name: "LearnJS", subscribers: 3000, category: "education" },
+    { name: "TravelFun", subscribers: 1000, category: "vlog" }
+];
+
+
+ let rusch = channels.filter(channel => channel.subscribers > 3000 && channel.category == "education")
+
+ console.log(rusch)
+
+
+
+let prices = [20, 35, 40, 15, 10];
+
+ let total = prices.reduce((acc , price) => acc + price ,0)
+
+ console.log(total)
+
+
+let products = [
+  { name: "Phone", price: 800 },
+  { name: "Laptop", price: 1200 },
+  { name: "Mouse", price: 25 },
+  { name: "Keyboard", price: 50 },
+  { name: "Monitor", price: 300 }
+]; 
+
+
+let bignub = products.filter(product => product.price > 100)
+
+//console.log(bignub)
+
+let total = bignub.reduce((acc , pri) => acc + pri.price ,0)
+console.log(total)
+
+
+console.log("_________ Ex 1___________")
+function greet(name){
+    console.log("Hello " + name)
+
+}
+
+greet("Hassan"); // Hello Hassan!
+
+
+console.log("_________ Ex 2___________")
+
+ let addNumbers = (a , b) => a + b
+
+console.log(addNumbers(4, 6)); // 10
+
+
+console.log("_________ Ex 3___________")
+
+ let getMax = (c , d) => (c > d ? c : d)
+
+console.log(getMax(10, 3)); // 10
+
+console.log("_________ Ex 4___________")
+
+let checkNumber = (n) => (n % 2 === 0 ? "evin" : "odd")
+
+
+console.log(checkNumber(7)); // Odd
+
+
+
+console.log("_________ Ex 5___________")
+
+let yearsToDays = y => y * 365
+
+console.log(yearsToDays(2)); // 730
+
+
+
+
+console.log("_________ Ex 1 map___________")
+
+let prices = [100, 250, 400, 50];
+ 
+let dobl = prices.map(n => n * 1.2)
+
+console.log(dobl)
+
+console.log("_________ Ex 2 filter___________")
+
+
+let numbers = [5, 10, 15, 20, 25];
+
+let filt = numbers.filter(a => a >= 10 ) 
+
+console.log(filt)
+
+
+console.log("_________ Ex 3 reduce__________")
+
+
+
+let sales = [100, 300, 250, 400];
+
+
+let mul = sales.reduce((sale , a)=> sale + a ,0)
+
+console.log(mul)
+
+
+
+console.log("_________ Ex 4 forEach__________")
+
+let fruits = ["apple", "banana", "orange"];
+fruits.forEach(f => console.log("Fruit:", f));
+
+
+console.log("_________ Ex 5 find__________")
+
+let people = [
+  { name: "Hassan", age: 22 },
+  { name: "Sara", age: 17 },
+  { name: "Adil", age: 30 }
+];
+
+let nem = people.find(n => n.age > 18)
+
+console.log(nem)
+
+
+console.log("_________ Ex 6 sort__________")
+
+let scores = [70, 90, 60, 80];
+
+let max = scores.sort((m , n) => m -n)
+
+console.log(max)
+*/
+
+
+
+
+ </script>
+</html>

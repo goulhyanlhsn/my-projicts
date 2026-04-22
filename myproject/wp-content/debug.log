@@ -1,0 +1,18 @@
+[21-Apr-2026 09:07:00 UTC] PHP Fatal error:  Uncaught TypeError: ftp_fget(): Argument #1 ($ftp) must be of type FTP\Connection, null given in /opt/lampp/htdocs/lhsngl/myproject/wp-admin/includes/class-wp-filesystem-ftpext.php:146
+Stack trace:
+#0 /opt/lampp/htdocs/lhsngl/myproject/wp-admin/includes/class-wp-filesystem-ftpext.php(146): ftp_fget(NULL, Resource id #1438, '/opt/lampp/htdo...', 2)
+#1 /opt/lampp/htdocs/lhsngl/myproject/wp-content/plugins/astra-sites/inc/lib/starter-templates-importer/importer/st-importer-log.php(320): WP_Filesystem_FTPext->get_contents('/opt/lampp/htdo...')
+#2 /opt/lampp/htdocs/lhsngl/myproject/wp-content/plugins/astra-sites/inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php(67): STImporter\Importer\ST_Importer_Log::add('There was an er...', 'fatal', Array)
+#3 /opt/lampp/htdocs/lhsngl/myproject/wp-content/plugins/astra-sites/inc/lib/ai-builder/inc/classes/importer/class-ai-builder-error-handler.php(101): AiBuilder\Inc\Classes\Ai_Builder_Importer_Log::add('There was an er...', 'fatal', Array)
+#4 [internal function]: AiBuilder\Inc\Classes\Importer\Ai_Builder_Error_Handler->exception_handler(Object(TypeError))
+#5 {main}
+  thrown in /opt/lampp/htdocs/lhsngl/myproject/wp-admin/includes/class-wp-filesystem-ftpext.php on line 146
+[21-Apr-2026 09:07:22 UTC] PHP Fatal error:  Uncaught TypeError: ftp_fget(): Argument #1 ($ftp) must be of type FTP\Connection, null given in /opt/lampp/htdocs/lhsngl/myproject/wp-admin/includes/class-wp-filesystem-ftpext.php:146
+Stack trace:
+#0 /opt/lampp/htdocs/lhsngl/myproject/wp-admin/includes/class-wp-filesystem-ftpext.php(146): ftp_fget(NULL, Resource id #1864, '/opt/lampp/htdo...', 2)
+#1 /opt/lampp/htdocs/lhsngl/myproject/wp-content/plugins/astra-sites/inc/lib/starter-templates-importer/importer/st-importer-log.php(320): WP_Filesystem_FTPext->get_contents('/opt/lampp/htdo...')
+#2 /opt/lampp/htdocs/lhsngl/myproject/wp-content/plugins/astra-sites/inc/lib/ai-builder/inc/classes/ai-builder-importer-log.php(67): STImporter\Importer\ST_Importer_Log::add('There was an er...', 'fatal', Array)
+#3 /opt/lampp/htdocs/lhsngl/myproject/wp-content/plugins/astra-sites/inc/lib/ai-builder/inc/classes/importer/class-ai-builder-error-handler.php(101): AiBuilder\Inc\Classes\Ai_Builder_Importer_Log::add('There was an er...', 'fatal', Array)
+#4 [internal function]: AiBuilder\Inc\Classes\Importer\Ai_Builder_Error_Handler->exception_handler(Object(TypeError))
+#5 {main}
+  thrown in /opt/lampp/htdocs/lhsngl/myproject/wp-admin/includes/class-wp-filesystem-ftpext.php on line 146

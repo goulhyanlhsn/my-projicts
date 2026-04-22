@@ -1,0 +1,759 @@
+<!-- بداية الصفحة المحسّنة -->
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>عدنان بن خالد - مدرب شخصي</title>
+  <meta name="description" content="عدنان بن خالد مدرب شخصي يساعدك على الوصول لأهدافك الصحية عبر التدريب والتغذية.">
+  
+  <!-- Google Fonts + أيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" />
+  <style>
+    body {
+  font-family: 'Tajawal', sans-serif;    }
+
+    .signup-btn:hover {
+      background: #ff9800; color: white;
+      box-shadow: 0 0 15px rgba(255, 152, 0, 0.4);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: #111;
+      min-height: 90vh;
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+    .hero-section h1 {
+     font-size: 2.1rem;
+     color: #ffc107;
+      font-weight: 700;
+      margin-left: 16%;
+    }
+    .hero-section p {
+      font-size: 1.2rem;
+      margin: 20px 0;
+    }
+    .hero-section .btn {
+      background: #ffc107;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      padding: 10px 24px;
+        margin-left: 41%;
+    }
+    .hero-section .btn:hover {
+      background: #ff9800;
+    }
+
+    /* Footer */
+    footer a {
+      color: #ffc107;
+      font-size: 1.2rem;
+      margin: 0 5px;
+    }
+    footer a:hover {
+      color: #ff9800;
+    }
+
+    .custom-navbar {
+  background-color: transparent;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  padding: 30px 0;
+  z-index: 999;
+}
+
+.custom-navbar.scrolled {
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  color: #111;
+  font-size: 1.6rem;
+  transition: color 0.3s;
+}
+.navbar-brand:hover {
+  color: #ffc107;
+}
+
+.nav-link {
+  color: #444;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background-color: #ffc107;
+  transition: 0.3s;
+}
+.nav-link:hover {
+  color: #ff9800;
+}
+.nav-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.signup-btn {
+  background-color: #ffc107;
+  color: #111;
+  font-weight: 700;
+  border-radius: 25px;
+  padding: 6px 20px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px rgba(255, 193, 7, 0.4);
+}
+.signup-btn:hover {
+  background-color: #ff9800;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(255, 152, 0, 0.5);
+}
+.brand-fixed {
+  color: #FFD700 !important; /* أصفر ذهبي */
+  pointer-events: none; /* يمنع التأثيرات مثل hover أو النقر */
+  cursor: default; /* لا يظهر شكل الرابط */
+  text-decoration: none;
+}
+
+/* للجوال */
+@media (max-width: 768px) {
+  .signup-btn {
+    margin-top: 10px;
+  }
+  .nav-link {
+    text-align: center;
+  }
+}
+
+
+
+
+.hero-section .highlight-name {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+
+
+.circles-container {
+  position: relative;
+  display: inline-block;
+}
+
+.main-img {
+  max-height: 500px;
+  z-index: 5;
+  position: relative;
+ 
+}
+
+/* دوائر */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffc10755;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  animation: float 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+.circle-lg {
+  width: 200px;
+  height: 200px;
+  top: -30px;
+  left: -50px;
+  animation-delay: 0s;
+}
+
+.circle-md {
+  width: 120px;
+  height: 120px;
+  bottom: 0;
+  right: 40px;
+  animation-delay: 2s;
+}
+
+.circle-sm {
+  width: 60px;
+  height: 60px;
+  top: 80px;
+  right: 100px;
+  animation-delay: 4s;
+}
+
+/* الحركة */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+
+    .timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 40px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 4px;
+    background-color: #eee;
+    z-index: 1;
+  }
+
+  .timeline-step {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 30%;
+  }
+
+  .timeline-step .circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    line-height: 80px;
+    font-size: 30px;
+    margin: auto;
+    background-color: #f8f9fa;
+    border: 4px solid #f39c12;
+    color: #f39c12;
+    transition: 0.3s;
+  }
+
+  .timeline-step:hover .circle {
+    transform: scale(1.1);
+    background-color: #f39c12;
+    color: #fff;
+  }
+
+  .timeline-step h5 {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .timeline-step p {
+    color: #666;
+    font-size: 14px;
+  }
+.flip-card {
+  perspective: 1000px;
+  height: 300px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+}
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front,
+.flip-card-back,
+.flip-card-quote {
+  position: absolute;
+  width: 76%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.flip-card-front {
+  background: #f7f7f7;
+}
+.flip-card-back {
+  background: #28a745;
+  color: white;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+.flip-card-quote {
+  background: #000;
+  color: #fff;
+  transform: rotateY(360deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.flip-card:active .flip-card-inner {
+  transform: rotateY(360deg);
+}
+.flip-card:active .flip-card-quote {
+  opacity: 1;
+  z-index: 3;
+}
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.loader {
+  border: 8px solid #333;
+  border-top: 8px solid #ffc107;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  animation: spin 1.5s linear infinite;
+  box-shadow: 0 0 15px #ffc107;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+  
+  </style>
+</head>
+<body>
+
+<!-- شاشة بدء متحركة -->
+<div id="splashScreen" style="
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  background-color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  flex-direction: column;
+">
+  <div class="loader"></div>
+  <p style="color: #ffc107; font-family: 'Tajawal', sans-serif; font-size: 1.3rem; margin-top: 20px;">
+    تحميل... الرجاء الانتظار
+  </p>
+</div>
+
+
+
+
+<!-- Navbar -->
+<nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top custom-navbar">
+  <div class="container">
+<a class="navbar-brand fw-bold brand-fixed" href="#">BenKafit</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
+      <div class="navbar-nav gap-5 text-end" style="margin-left: 27%;">
+        <a class="nav-link" href="#">الرئيسية</a>
+        <a class="nav-link" href="#programs">العروض</a>
+        <a class="nav-link" href="#about">من أنا</a>
+        <a class="nav-link" href="#contact">تواصل</a>
+        
+      </div>
+      <a class="btn signup-btn" href="#signup">سجّل</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section position-relative">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-end" style="margin-top: 10%;   text-align: center;">
+          <h1 id="hero-title" class="mb-4"></h1>       
+          <p class="lead" style="  text-align: center;">
+          مع <strong class="highlight-name">عدنان بن خالد</strong>، ستحصل على خطة تدريب مصممة خصيصًا للوصول إلى جسم رياضي وقوي.
+        </p>
+        <a href="#programs" class="btn btn-warning btn-lg mt-4">انطلق الآن</a>
+      </div>
+
+      <!-- صورة المدرب والخلفية المتحركة -->
+      <div class="col-md-6 text-center position-relative" style="margin-top: 14%;">
+        <div class="circles-container">
+          <div class="circle circle-lg"></div>
+          <div class="circle circle-md"></div>
+          <div class="circle circle-sm"></div>
+          <img src="adnan.png" alt="عدنان بن خالد" class="img-fluid main-img">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ <!-- Hero Section Script-->
+
+<script>
+  const text = " ما تنساش الوجبات ابطال";
+  const speed = 200;
+  let i = 0;
+
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("hero-title").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, speed);
+    }
+  }
+
+  window.onload = typeWriter;
+</script>
+
+
+<!-- قسم الميزات -->
+<section class="features py-5 bg-white position-relative">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold" style="font-size: 2rem; color: #333;">
+      لماذا تختار التدريب مع <span style="color:#f39c12;">عدنان؟</span>
+    </h2>
+
+    <div class="row text-center">
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-box p-4 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="fas fa-dumbbell fa-3x text-warning mb-3"></i>
+          <h4 class="mb-2">تمارين مخصصة</h4>
+          <p class="text-muted">برامج تدريبية مصممة خصيصًا لهدفك سواء لحرق الدهون أو لبناء جسم قوي ومثالي.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-box p-4 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="fas fa-apple-alt fa-3x text-success mb-3"></i>
+          <h4 class="mb-2">تغذية دقيقة</h4>
+          <p class="text-muted">خطط غذائية متوازنة ومفصلة لتناسب احتياجاتك اليومية وتمنحك الطاقة والنتائج.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-box p-4 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+          <h4 class="mb-2">متابعة شخصية</h4>
+          <p class="text-muted">تواصل دائم، مراجعة أسبوعية لتقدمك، ودعم شخصي لتحقيق أفضل النتائج بأمان.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- بانر ملهم ومحسن -->
+<section class="banner-modern position-relative d-flex align-items-center justify-content-center text-center text-white" style="height: 400px; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('adnan2.png') center center / cover no-repeat;">
+  <div class="container px-4" style="z-index: 2;">
+    <h1 class="fw-bold mb-3 animate__animated animate__fadeInDown" style="font-size: 2.8rem; text-shadow: 2px 2px 6px rgba(0,0,0,0.6);">
+      مع عدنان، كل يوم هو فرصة جديدة لتغيير حياتك
+    </h1>
+    <p class="lead mb-4 animate__animated animate__fadeInUp" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">
+      ابدأ رحلتك الآن نحو لياقة وصحة وجسم قوي!
+    </p>
+    <a href="#programs" class="btn btn-warning btn-lg fw-bold animate__animated animate__fadeInUp">ابدأ الآن</a>
+  </div>
+</section>
+
+
+
+<!-- برامج التدريب - تصميم عصري -->
+<section id="programs" class="py-5" style="background: linear-gradient(to bottom, #f8f9fa, #ffffff);">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5" style="font-size: 2.5rem;">🚀 اختر برنامجك التدريبي</h2>
+    <div class="row g-4">
+
+      <!-- بطاقة 1 -->
+      <div class="col-md-4">
+        <div class="card text-center border-0 shadow-lg p-4 h-100 animate__animated animate__fadeInUp" style="transition: transform 0.3s;">
+          <div class="mb-3">
+            <i class="fas fa-walking fa-3x text-primary"></i>
+          </div>
+          <h5 class="fw-bold">برنامج المبتدئين</h5>
+          <p>ابدأ بأمان ببناء الأساس وتحسين اللياقة خطوة بخطوة.</p>
+          <a href="#contact" class="btn btn-outline-primary mt-2">ابدأ الآن</a>
+        </div>
+      </div>
+
+      <!-- بطاقة 2 -->
+      <div class="col-md-4">
+        <div class="card text-center border-0 shadow-lg p-4 h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+          <div class="mb-3">
+            <i class="fas fa-burn fa-3x text-danger"></i>
+          </div>
+          <h5 class="fw-bold">برنامج حرق الدهون</h5>
+          <p>تخلّص من الدهون بسرعة بنظام حركي وتمارين مكثفة.</p>
+          <a href="#contact" class="btn btn-outline-danger mt-2">ابدأ التحدي</a>
+        </div>
+      </div>
+
+      <!-- بطاقة 3 -->
+      <div class="col-md-4">
+        <div class="card text-center border-0 shadow-lg p-4 h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+          <div class="mb-3">
+            <i class="fas fa-dumbbell fa-3x text-success"></i>
+          </div>
+          <h5 class="fw-bold">برنامج بناء العضلات</h5>
+          <p>قم بزيادة الكتلة العضلية والوصول إلى جسم قوي ومشدود.</p>
+          <a href="#contact" class="btn btn-outline-success mt-2">ابدأ التمرين</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+ 
+
+
+
+<section id="calorie-calculator" class="py-5" style="background-color: #111;">
+  <div class="container">
+    <div class="row justify-content-center align-items-center">
+
+      <!-- الفورم -->
+      <div class="col-lg-6 col-md-8 mb-4">
+        <h2 class="text-center mb-4 fw-bold text-warning" style="font-family: 'Tajawal', sans-serif; text-shadow: 2px 2px 5px #700000;">
+          حاسبة السعرات الحرارية اليومية
+        </h2>
+        <form id="calcForm" class="p-4 rounded-4 shadow-lg" style="background: rgba(255 255 255 / 0.05); backdrop-filter: blur(10px); color: #f7d794;">
+          
+          <div class="mb-3">
+            <label for="gender" class="form-label" style="color:#ff8c00;">الجنس</label>
+            <select id="gender" class="form-select form-select-lg" required style="background: #222; color:#f7d794; border:none;">
+              <option value="" disabled selected>اختر الجنس</option>
+              <option value="male">ذكر</option>
+              <option value="female">أنثى</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="age" class="form-label" style="color:#ff8c00;">العمر (سنوات)</label>
+            <input type="number" id="age" class="form-control form-control-lg" min="10" max="100" required
+              style="background: #222; color:#f7d794; border:none;" />
+          </div>
+
+          <div class="mb-3">
+            <label for="weight" class="form-label" style="color:#ff8c00;">الوزن (كجم)</label>
+            <input type="number" id="weight" class="form-control form-control-lg" min="30" max="200" required
+              style="background: #222; color:#f7d794; border:none;" />
+          </div>
+
+          <div class="mb-3">
+            <label for="height" class="form-label" style="color:#ff8c00;">الطول (سم)</label>
+            <input type="number" id="height" class="form-control form-control-lg" min="100" max="250" required
+              style="background: #222; color:#f7d794; border:none;" />
+          </div>
+
+          <div class="mb-3">
+            <label for="activity" class="form-label" style="color:#ff8c00;">مستوى النشاط</label>
+            <select id="activity" class="form-select form-select-lg" required style="background: #222; color:#f7d794; border:none;">
+              <option value="" disabled selected>اختر مستوى النشاط</option>
+              <option value="1.2">قليل النشاط (جلسة واحدة أو أقل أسبوعياً)</option>
+              <option value="1.375">نشاط خفيف (1-3 أيام في الأسبوع)</option>
+              <option value="1.55">نشاط متوسط (3-5 أيام في الأسبوع)</option>
+              <option value="1.725">نشاط عالي (6-7 أيام في الأسبوع)</option>
+              <option value="1.9">نشاط مكثف جداً (عمل بدني أو تدريب مرتين يومياً)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-warning w-100 fw-bold shadow-lg" style="font-size: 1.3rem; letter-spacing: 1.2px; transition: all 0.3s ease;">
+            احسب السعرات
+          </button>
+        </form>
+
+        <div id="result" class="mt-4 p-4 rounded shadow-lg text-center" style="background: rgba(255 183 77 / 0.15); color: #ffdbac; font-weight: 700; font-size: 1.3rem; display:none; text-shadow: 1px 1px 4px #700000;">
+          <h4>احتياجاتك اليومية من السعرات الحرارية:</h4>
+          <p id="calorie-output"></p>
+          <p id="nutrition-tip" class="fst-italic" style="font-weight: 400;"></p>
+        </div>
+      </div>
+
+      <!-- صورة متحركة جانبية -->
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+        <img src="adnan7.png" alt="تمارين رياضية متحركة" 
+          class="rounded shadow-lg" style="max-height: 450px; object-fit: cover; filter: drop-shadow(0 0 10px #ff8c00); border-radius: 30px;" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<script>
+  document.getElementById('calcForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const gender = document.getElementById('gender').value;
+    const age = parseInt(document.getElementById('age').value);
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const activity = parseFloat(document.getElementById('activity').value);
+
+    // معادلة Mifflin-St Jeor لحساب BMR (معدل الأيض الأساسي)
+    let bmr;
+    if (gender === 'male') {
+      bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+    } else {
+      bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+    }
+
+    // السعرات اليومية مع مستوى النشاط
+    const calories = Math.round(bmr * activity);
+
+    // نصائح غذائية بسيطة بناءً على السعرات
+    let tip = '';
+    if (calories < 1800) {
+      tip = 'نصيحة: تناول وجبات صغيرة ومتكررة للحفاظ على طاقتك طوال اليوم.';
+    } else if (calories < 2200) {
+      tip = 'نصيحة: حافظ على توازن بين البروتين والكربوهيدرات والدهون الصحية.';
+    } else {
+      tip = 'نصيحة: ركز على البروتين والتمارين لبناء العضلات بشكل فعال.';
+    }
+
+    // عرض النتيجة
+    const resultDiv = document.getElementById('result');
+    document.getElementById('calorie-output').textContent = calories + ' سعر حراري يوميًا';
+    document.getElementById('nutrition-tip').textContent = tip;
+    resultDiv.style.display = 'block';
+  });
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+
+
+<!-- Footer with White Subscribe Section -->
+<footer style="background-color: #111; color: #fff; font-family: 'Cairo', sans-serif; padding: 60px 20px 30px; direction: rtl;">
+  <div class="container" style="max-width: 1200px; margin: auto;">
+
+    <!-- ✅ اشتركوا في القناة (لون أبيض) -->
+    <div style="background-color: #fff; padding: 30px 25px; border-radius: 12px; text-align: center; margin-bottom: 50px;">
+      <h2 style="margin-bottom: 15px; font-size: 24px; color: #111;">📺 اشتركوا في القناة</h2>
+      <p style="color: #444; font-size: 15px; margin-bottom: 20px;">تابعوا جديد التمارين والنصائح على قناتي في يوتيوب</p>
+      <a href="#" target="_blank" style="background-color: #ff8c00; color: #fff; padding: 10px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: 0.3s;">
+        اشترك الآن
+      </a>
+    </div>
+
+    <!-- باقي محتوى الفوتر -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px;">
+
+      <!-- معلومات -->
+      <div style="flex: 1; min-width: 250px;">
+        <h3 style="color: #ff8c00; margin-bottom: 15px;">عدنان بن خالد</h3>
+        <p style="opacity: 0.8; font-size: 15px;">
+          مدرب شخصي معتمد، أرافقك في رحلتك لتحقيق أهدافك الصحية والجسدية من خلال برامج رياضية وغذائية متكاملة.
+        </p>
+      </div>
+
+      <!-- روابط -->
+      <div style="flex: 1; min-width: 200px;">
+        <h4 style="color: #ff8c00; margin-bottom: 15px;">روابط الموقع</h4>
+        <ul style="list-style: none; padding: 0; font-size: 15px;">
+          <li><a href="#" style="color: #ccc; text-decoration: none;">الرئيسية</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">من أنا</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">العروض</a></li>
+          <li><a href="#" style="color: #ccc; text-decoration: none;">تواصل</a></li>
+        </ul>
+      </div>
+
+      <!-- تواصل اجتماعي -->
+      <div style="flex: 1; min-width: 200px;">
+        <h4 style="color: #ff8c00; margin-bottom: 15px;">تابعني</h4>
+        <div style="display: flex; gap: 20px;">
+          <a href="#" style="color: #ccc; font-size: 22px;"><i class="fab fa-facebook"></i></a>
+          <a href="#" style="color: #ccc; font-size: 22px;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color: #ccc; font-size: 22px;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr style="margin: 40px 0; border-color: rgba(255, 255, 255, 0.1);" />
+
+    <p style="text-align: center; font-size: 14px; color: #aaa;">
+      © 2025 جميع الحقوق محفوظة - <span style="color: #ff8c00;">عدنان بن خالد</span>
+    </p>
+  </div>
+</footer>
+
+
+<style>
+  footer {
+    position: relative;
+    z-index: 10;
+  }
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 8px;
+  }
+  .social-link {
+    color: #ffc107;
+    transition: color 0.3s, transform 0.3s;
+  }
+  .social-link:hover {
+    color: #ff9800;
+    transform: scale(1.2);
+  }
+  /* لمسة ظل ناعمة تحت الفوتر */
+  footer.bg-dark {
+    box-shadow: 0 -3px 10px rgba(255, 193, 7, 0.2);
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<script>
+  window.addEventListener("scroll", function () {
+    const navbar = document.getElementById("mainNavbar");
+    if (window.scrollY > 50) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  });
+  <!-- قبل نهاية </body> -->
+  AOS.init();
+
+
+  
+  window.addEventListener('load', function() {
+    const splash = document.getElementById('splashScreen');
+    setTimeout(() => {
+      splash.style.opacity = '0';
+      splash.style.transition = 'opacity 0.6s ease';
+      setTimeout(() => {
+        splash.style.display = 'none';
+      }, 600);
+    }, 2000); // تعرض الشاشة لمدة ثانيتين ثم تختفي
+  });
+
+
+</script>
+
+</html>

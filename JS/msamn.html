@@ -1,0 +1,183 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>طلب المسمن — محل المسمن</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;           /* dark background */
+      --card:#0b1220;
+      --accent:#ffb703;       /* warm accent (gold) */
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{background: linear-gradient(180deg,var(--bg), #071021); color:#e6eef6; -webkit-font-smoothing:antialiased; min-height:100vh}
+    .container{max-width:980px}
+    .brand {
+      display:flex; gap:.8rem; align-items:center;
+    }
+    .logo {
+      width:64px;height:64px;border-radius:14px;
+      background: linear-gradient(135deg,#ffecd2, #ffb703);
+      display:grid;place-items:center;color:#0b1220;font-weight:700;font-size:22px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+
+    /* Hero */
+    .hero {padding:2.2rem;border-radius:14px;background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow: 0 6px 30px rgba(2,6,23,0.6)}
+    .price-badge {background: rgba(255,255,255,0.04); padding:.4rem .7rem; border-radius:10px; color:var(--muted); font-weight:600}
+
+    /* product card */
+    .product-card{background:var(--card); border-radius:12px; padding:1rem; box-shadow: 0 8px 30px rgba(2,6,23,0.6)}
+    .qty-controls button{width:44px;height:44px;border-radius:10px}
+
+    /* CTA */
+    #placeOrder{background:var(--accent); border:0; color:#071021; font-weight:700; box-shadow:0 8px 18px rgba(255,183,3,0.12)}
+    #placeOrder:active{transform:translateY(1px)}
+
+    /* footer small */
+    .muted {color:var(--muted); font-size:13px}
+
+    /* responsive tweaks */
+    @media(min-width:992px){
+      .hero {display:flex; gap:1.4rem; align-items:center}
+      .hero .left{flex:1}
+      .hero .right{width:320px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container py-5">
+    <header class="d-flex justify-content-between align-items-center mb-4">
+      <div class="brand">
+        <div class="logo">م</div>
+        <div>
+          <h4 class="mb-0">محل المسمن</h4>
+          <div class="muted">طعم تقليدي — جودة عالية</div>
+        </div>
+      </div>
+      <div class="text-end muted">رقم الطلبات: <strong>#MSM-001</strong></div>
+    </header>
+
+    <!-- Hero / Order area -->
+    <section class="hero mb-4">
+      <div class="left">
+        <h2 class="mb-2">المسمن التقليدي الطرّي</h2>
+        <p class="muted mb-3">مقروط يدوي، الطحين الوطني والزبدة البلدي — جاهز في دقائق.</p>
+
+        <div class="product-card mb-3">
+          <div class="d-flex align-items-center">
+            <div>
+              <h5 class="mb-1">السعر للوحدة</h5>
+              <div class="price-badge">3 درهم / مسمن</div>
+            </div>
+
+            <div class="ms-auto text-center">
+              <div class="qty-controls d-flex align-items-center">
+                <button id="dec" class="btn btn-outline-light me-2">−</button>
+                <input id="qty" type="number" value="0" min="0" class="form-control text-center" style="width:90px">
+                <button id="inc" class="btn btn-outline-light ms-2">+</button>
+              </div>
+              <div class="muted mt-2">اختر الكمية</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">إيميل الزبون</label>
+          <input id="customerEmail" type="email" class="form-control" placeholder="ex: you@example.com">
+        </div>
+
+        <div class="d-flex gap-2">
+          <button id="placeOrder" class="btn btn-lg">تأكيد الطلب</button>
+          <button id="quickCall" class="btn btn-outline-light">اطلب اتصال</button>
+          <div class="align-self-center text-muted" id="status"></div>
+        </div>
+      </div>
+
+      <div class="right text-center">
+        <!-- صورة هيرو مبسطة -->
+        <div style="background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent); padding:18px; border-radius:12px;">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" 
+               alt="msmen" class="img-fluid rounded" style="max-height:240px; object-fit:cover">
+          <div class="mt-3 muted">توصيل داخل المدينة / استلام من المحل</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- info / how it works -->
+    <section class="mb-4">
+      <div class="card p-3" style="background:var(--glass); border-radius:12px;">
+        <div class="d-flex gap-3 align-items-center">
+          <div style="width:6px; height:48px; background:var(--accent); border-radius:8px"></div>
+          <div>
+            <h6 class="mb-1">كيفاش الخدمة كتخدم؟</h6>
+            <div class="muted">إذا وصلت الكمية ل10 مسمنات: يخرج "كوموند" تلقائياً ويوصل رسالة لصاحب المحل و تأكيد للزبون عبر الإيميل.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center muted small mt-4">
+      © حقوق المكان — تصميم أنيق وبسيط — تواصل معنا عبر الانستغرام أو واتساب
+    </footer>
+  </div>
+
+  <script>
+    // order.js (مضمن)
+    document.addEventListener('DOMContentLoaded', () => {
+      const inc = document.getElementById('inc');
+      const dec = document.getElementById('dec');
+      const qty = document.getElementById('qty');
+      const placeOrder = document.getElementById('placeOrder');
+      const status = document.getElementById('status');
+      const MIN_COUNT = 10;
+      const PRICE = 3;
+
+      inc.addEventListener('click', ()=> qty.value = Math.max(0, parseInt(qty.value||0)+1));
+      dec.addEventListener('click', ()=> qty.value = Math.max(0, parseInt(qty.value||0)-1));
+
+      placeOrder.addEventListener('click', async () => {
+        status.textContent = '';
+        const quantity = parseInt(qty.value||0);
+        const email = document.getElementById('customerEmail').value.trim();
+        if (!email) { status.style.color='salmon'; status.textContent='دخل ايميل صالح.'; return; }
+        if (quantity <= 0) { status.style.color='salmon'; status.textContent='الكمية خصها تكون أكبر من صفر.'; return; }
+
+        // عرض مؤقت للتحميل
+        placeOrder.disabled = true;
+        placeOrder.textContent = 'جاري الإرسال...';
+
+        try {
+          const res = await fetch('order.php', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ product:'مسمن', price: PRICE, quantity, customerEmail: email, minCount: MIN_COUNT })
+          });
+          const data = await res.json();
+          if (data.success){ status.style.color='lightgreen'; status.textContent = data.message; }
+          else { status.style.color='salmon'; status.textContent = data.message || 'خطأ.'; }
+        } catch (e) {
+          status.style.color='salmon';
+          status.textContent = 'مشكلة في الاتصال بالسيرفر.';
+        } finally {
+          placeOrder.disabled = false;
+          placeOrder.textContent = 'تأكيد الطلب';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

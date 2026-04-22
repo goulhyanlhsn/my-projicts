@@ -1,0 +1,68 @@
+
+[11:39:02 UTC] [INFO] ---
+
+[11:39:02 UTC] [INFO] Starting import options
+[11:39:02 UTC] [INFO] Importing site options | Context: {"options":[]}
+[11:39:02 UTC] [INFO] Starting site options import | Context: {"options_count":0}
+[11:39:02 UTC] [ERROR] Site options are empty, import skipped
+[11:39:02 UTC] [ERROR] Site options are empty!
+[11:39:04 UTC] [INFO] Plugin verification failed - missing: woocommerce/woocommerce.php
+[11:39:04 UTC] [INFO] Plugin verification failed - missing: cartflows/cartflows.php
+[11:39:04 UTC] [INFO] Plugin verification failed - missing: variation-swatches-woo/variation-swatches-woo.php
+[11:39:04 UTC] [INFO] Plugin verification failed - missing: header-footer-elementor/header-footer-elementor.php
+[11:39:04 UTC] [INFO] Plugin verification failed - missing: woocommerce-payments/woocommerce-payments.php
+[11:39:05 UTC] [INFO] Plugin verification failed - missing: woo-cart-abandonment-recovery/woo-cart-abandonment-recovery.php
+[11:39:05 UTC] [INFO] Plugin verification failed - missing: modern-cart/modern-cart.php
+[11:39:05 UTC] [INFO] Plugin verification failed - missing: power-coupons/power-coupons.php
+[11:39:05 UTC] [INFO] Plugin verification failed. Missing: 8, Not activated: 0
+[11:39:26 UTC] [INFO] Starting import process | Context: {"template_type":"classic","uuid":""}
+[11:39:26 UTC] [INFO] Started Import Process
+[11:39:26 UTC] [INFO] # System Details: 
+[11:39:26 UTC] [INFO] Debug Mode 		: Disabled
+[11:39:26 UTC] [INFO] Operating System 	: Linux
+[11:39:26 UTC] [INFO] Software 		: Apache/2.4.58 (Unix) OpenSSL/1.1.1w PHP/8.2.12 mod_perl/2.0.12 Perl/v5.34.1
+[11:39:26 UTC] [INFO] MySQL version 		: 10.4.32
+[11:39:26 UTC] [INFO] XML Reader 		: Yes
+[11:39:26 UTC] [INFO] PHP Version 		: 8.2.12
+[11:39:26 UTC] [INFO] PHP Max Input Vars 	: 1000
+[11:39:26 UTC] [INFO] PHP Max Post Size 	: 40M
+[11:39:26 UTC] [INFO] PHP Extension GD 	: Yes
+[11:39:26 UTC] [INFO] PHP Max Execution Time 	: 300
+[11:39:26 UTC] [INFO] Max Upload Size 	: 40 MB
+[11:39:26 UTC] [INFO] Memory Limit 		: Current memory limit 40M. We recommend setting memory to at least 64M.
+[11:39:26 UTC] [INFO] Timezone 		: 0
+[11:39:26 UTC] [INFO] 
+-----
+
+[11:39:26 UTC] [INFO] Importing Started! - 11:39:26 UTC
+[11:39:26 UTC] [INFO] ---
+
+[11:39:26 UTC] [INFO] WHY IMPORT PROCESS CAN FAIL? READ THIS - 
+[11:39:26 UTC] [INFO] https://wpastra.com/docs/?p=1314&utm_source=demo-import-panel&utm_campaign=import-error&utm_medium=wp-dashboard
+
+[11:39:26 UTC] [INFO] ---
+
+[11:39:26 UTC] [SUCCESS] Import process start flag set successfully | Context: {"template_type":"classic"}
+[11:39:27 UTC] [SUCCESS] {"required_plugins":{"active":[{"name":"SureRank","slug":"surerank","init":"surerank\/surerank.php"}],"inactive":[],"notinstalled":[{"name":"WooCommerce","slug":"woocommerce","init":"woocommerce\/woocommerce.php","action":"http:\/\/test.com\/myproject\/wp-admin\/update.php?action=install-plugin&plugin=woocommerce&_wpnonce=5c419ba3ec"},{"name":"WooPayments","slug":"woocommerce-payments","init":"woocommerce-payments\/woocommerce-payments.php","action":"http:\/\/test.com\/myproject\/wp-admin\/update.php?action=install-plugin&plugin=woocommerce-payments&_wpnonce=5bdc7660f8"}]},"third_party_required_plugins":[],"update_avilable_plugins":[],"incompatible_plugins":[],"error":false} | Context: {"required_plugins":{"active":[{"name":"SureRank","slug":"surerank","init":"surerank\/surerank.php"}],"inactive":[],"notinstalled":[{"name":"WooCommerce","slug":"woocommerce","init":"woocommerce\/woocommerce.php","action":"http:\/\/test.com\/myproject\/wp-admin\/update.php?action=install-plugin&plugin=woocommerce&_wpnonce=5c419ba3ec"},{"name":"WooPayments","slug":"woocommerce-payments","init":"woocommerce-payments\/woocommerce-payments.php","action":"http:\/\/test.com\/myproject\/wp-admin\/update.php?action=install-plugin&plugin=woocommerce-payments&_wpnonce=5bdc7660f8"}]},"third_party_required_plugins":[],"update_avilable_plugins":[],"incompatible_plugins":[],"error":false}
+[11:39:29 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:03 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:06 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:11 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:23 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:24 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:34 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:39 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:43 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:44 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:46 UTC] [INFO] Image subsizes deferral enabled for import
+[11:40:51 UTC] [INFO] Image subsizes deferral enabled for import
+[11:41:43 UTC] [INFO] Image subsizes deferral enabled for import
+[11:41:50 UTC] [INFO] Image subsizes deferral enabled for import
+[11:41:54 UTC] [INFO] Image subsizes deferral enabled for import
+[11:42:00 UTC] [INFO] Image subsizes deferral enabled for import
+[11:42:05 UTC] [INFO] Image subsizes deferral enabled for import
+[11:42:29 UTC] [INFO] Image subsizes deferral enabled for import
+[11:42:42 UTC] [INFO] Image subsizes deferral enabled for import
+[11:44:06 UTC] [INFO] Image subsizes deferral enabled for import
+[11:44:13 UTC] [INFO] Image subsizes deferral enabled for import
+[11:44:16 UTC] [INFO] Import process completed. Cleaning up log file option.

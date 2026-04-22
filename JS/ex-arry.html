@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <div style="text-align: center ;margin-top: 15%;">
+    <input type="text" id="inputArray">
+    <button id="btn-add">add</button>
+    <button id="btn-del">Del</button>
+    <h2 id="text-arry"></h2>
+  </div>
+</body>
+ <script>
+
+            var array = [];
+            
+
+    document.getElementById("btn-add").addEventListener("click", function() {
+
+      var input = document.getElementById("inputArray").value;
+      var text = document.getElementById("text-arry").value;
+
+      array.push(input);
+      document.getElementById("text-arry").innerHTML = array.join(", ");
+
+      //console.log(input);
+
+       
+    });
+
+
+
+ </script>
+</html>

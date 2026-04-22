@@ -1,0 +1,11 @@
+{
+  "sshfs.configs": [
+    {
+      "name": "hp",
+      "host": "54.39.52.109",
+      "username": "root",
+      "passphrase": "qP5J97mANzin",
+      "password": "qP5J97mANzin"
+    }
+  ]
+}

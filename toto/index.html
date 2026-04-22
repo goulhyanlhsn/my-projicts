@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل مستخدم جديد</title>
+</head>
+<body>
+    <h1>تسجيل مستخدم جديد</h1>
+    <form action="insert_user.php" method="post">
+        <label for="username">اسم المستخدم:</label><br>
+        <input type="text" name="username" id="username" required><br><br>
+
+        <label for="password">كلمة السر:</label><br>
+        <input type="password" name="password" id="password" required><br><br>
+
+        <label for="email">البريد الإلكتروني:</label><br>
+        <input type="email" name="email" id="email"><br><br>
+
+        <label for="phone">رقم الهاتف:</label><br>
+        <input type="text" name="phone" id="phone"><br><br>
+
+        <button type="submit">إرسال</button>
+    </form>
+</body>
+</html>

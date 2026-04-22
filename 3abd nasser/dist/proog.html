@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>برنامج الضخامة العضلية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* الأنماط الأساسية */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #fff;
+      color: #333;
+      text-align: center;
+    }
+
+    /* الهيدر */
+    header.nav {
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-left .logo {
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-center a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-center a:hover,
+    .nav-center a.active {
+      background: #ff9900;
+      color: white;
+    }
+
+    .nav-right .btn {
+      background: #ff9900;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* قسم الهيرو */
+    .programme-hero {
+      background: linear-gradient(135deg, #ff9f1c, #ff6b00);
+      color: white;
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .programme-hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .programme-hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .programme-hero .btn {
+      background: white;
+      color: #ff6b00;
+      padding: 15px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .programme-hero .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* قسم لماذا تختارنا */
+    .why-choose-us {
+      padding: 80px 40px;
+      background: #f8f9fa;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: #666;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .reason-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .reason-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .reason-card h4 {
+      font-size: 22px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .reason-card p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* قسم الخطط */
+    .plans-comparison {
+      background: #fff;
+      padding: 80px 20px;
+    }
+
+    .plans-title {
+      font-size: 36px;
+      color: #2c3e50;
+      margin-bottom: 50px;
+      font-weight: bold;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-10px);
+      border-color: #ff9900;
+    }
+
+    .plan-card.basic {
+      border-top: 5px solid #4ecdc4;
+    }
+
+    .plan-card.pro {
+      border-top: 5px solid #45b7d1;
+    }
+
+    .plan-card.premium {
+      border-top: 5px solid #ff6b6b;
+    }
+
+    .plan-name {
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .plan-price {
+      font-size: 32px;
+      color: #ff9900;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .plan-features {
+      list-style: none;
+      text-align: right;
+      margin-bottom: 30px;
+      padding: 0;
+    }
+
+    .plan-features li {
+      padding: 10px 0;
+      color: #555;
+      position: relative;
+      padding-right: 25px;
+      font-size: 16px;
+    }
+
+    .plan-features li:before {
+      content: "✓";
+      color: #27ae60;
+      font-weight: bold;
+      position: absolute;
+      right: 0;
+    }
+
+    .plan-button {
+      background: linear-gradient(135deg, #ff9900, #ff6b00);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .plan-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* قسم التسجيل */
+    .section {
+      padding: 80px 40px;
+      background: #f8f9fa;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .contact-form input {
+      padding: 15px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: 'Cairo', sans-serif;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input:focus {
+      outline: none;
+      border-color: #ff9900;
+    }
+
+    .contact-form .btn {
+      background: #ff9900;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .contact-form .btn:hover {
+      background: #ff6b00;
+      transform: translateY(-2px);
+    }
+
+    /* الفوتر */
+    .footer {
+      background: #0d0d0d;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    /* تصميم متجاوب */
+    @media (max-width: 768px) {
+      header.nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+      }
+
+      .nav-center {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .programme-hero {
+        padding: 60px 20px;
+      }
+
+      .programme-hero h1 {
+        font-size: 36px;
+      }
+
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reasons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-left">
+      <a class="logo" href="index.html">🔥 عبد المنصر</a>
+    </div>
+    <nav class="nav-center">
+      <a href="index.html">الرئيسية</a>
+      <a href="programme.html" class="active">البرامج</a>
+      <a href="#training">التدريب</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn small">سجل الآن</button>
+    </div>
+  </header>
+
+  <!-- قسم الهيرو -->
+  <section class="programme-hero">
+    <div class="container">
+      <h1>برنامج الضخامة العضلية</h1>
+      <p>برنامج متخصص لزيادة كتلة العضلات بطريقة علمية وآمنة.</p>
+      <a href="#plans" class="btn">عرض الخطط</a>
+    </div>
+  </section>
+
+  <!-- قسم لماذا تختارنا -->
+  <section class="why-choose-us" id="why-choose-us">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">علاش تختار الكوتش ديالنا؟</h2>
+        <p class="section-subtitle">برامج متوازنة، مدربين معتمدين، ونتائج باينة.</p>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <div class="reason-icon">🏋️‍♂️</div>
+          <h4>برامج مخصصة</h4>
+          <p>خطط تدريبية مصممة حسب الهدف والمستوى ديالك — خسارة وزن، بناء العضلات أو تحسين اللياقة.</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-icon">🍎</div>
+          <h4>نظام غذائي متوازن</h4>
+          <p>خطط تغذية عملية وسهلة المتابعة تساند التمرين باش تحصل على نتائج مستدامة.</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-icon">⏱️</div>
+          <h4>متابعة منتظمة</h4>
+          <p>متابعة أسبوعية وتصحيحات للبرنامج باش تبقى على المسار وكتحقق أهدافك بسرعة.</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-icon">📈</div>
+          <h4>نتائج قابلة للقياس</h4>
+          <p>نقيس التقدّم ديالك عبر مؤشرات واضحة (وزن، نسبة دهن، قوة) ونعدلو الخطة وفقها.</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-icon">🎯</div>
+          <h4>خبرة ومصداقية</h4>
+          <p>مدربون معتمدون بخبرة سنوات لتوجيهك بطريقة آمنة وفعّالة.</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-icon">🤝</div>
+          <h4>دعم متواصل</h4>
+          <p>مجتمع ودعم 24/7 عبر تطبيقات التتبع والمجموعات الخاصة باش تبقى متحفّز.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الخطط -->
+  <section class="plans-comparison" id="plans">
+    <h2 class="plans-title">اختر الخطّة المناسبة لك</h2>
+    <div class="plans-grid">
+      <div class="plan-card basic">
+        <h3 class="plan-name">الخطة الأساسية</h3>
+        <div class="plan-price">الوصف</div>
+        <p>
+تمارين متقدمة ونظام غذائي محسّن لتحقيق أهدافك بسرعة. سجّل الآن.
+</p> <div class="plan-price">السمات</div>
+
+        <ul class="plan-features">
+          <li>الوصول إلى فيديوهات التمارين</li>
+          <li>تتبع التقدم</li>
+          <li>مجتمع الدعم</li>
+          <li>خطط تمارين أساسية</li>
+        </ul>
+     <div class="plan-price">49$ / شهر</div>
+        <button class="plan-button">اختر الخطة</button>
+      </div>
+      
+      <div class="plan-card pro">
+        <h3 class="plan-name">الخطة المتوسطة</h3>
+        <div class="plan-price">الوصف</div>
+        <p>لياقة مخصّصة لك وخطة استرجاع مع مدرّب محترف.</p><div class="plan-price">السمات</div>
+        <ul class="plan-features">
+          <li>جميع ميزات الخطة الأساسية</li>
+          <li>خطط تمارين متقدمة</li>
+          <li>تدريب على التغذية</li>
+          <li>متابعة أسبوعية</li>
+        </ul>
+         <div class="plan-price">99$ / شهر</div>
+        <button class="plan-button">اختر الخطة</button>
+      </div>
+      
+      <div class="plan-card premium">
+        <h3 class="plan-name">الخطة المتقدمة</h3>
+        <div class="plan-price">الوصف</div>
+        <p>ابدأ مع خطة المبتدئين لبناء أساس قوي وتمارين غذائية بسيطة.</p>   <div class="plan-price">السمات</div>
+        <ul class="plan-features">
+          <li>جميع ميزات الخطة المتوسطة</li>
+          <li>تدريب شخصي مخصص</li>
+          <li>تحليل تكوين الجسم</li>
+          <li>دعم على مدار الساعة</li>
+        </ul>
+         <div class="plan-price">149$ / شهر</div>
+        <button class="plan-button">اختر الخطة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التسجيل -->
+  <section class="section">
+    <h2 class="section-title">انضم الآن</h2>
+    <div style="max-width:700px;margin:0 auto">
+      <form class="contact-form" action="#" method="post">
+        <input type="text" name="name" placeholder="اسمك" required>
+        <input type="tel" name="phone" placeholder="الهاتف" required>
+        <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+        <button class="btn">أريد البرنامج</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© 2025 جميع الحقوق محفوظة</div>
+  </footer>
+
+</body>
+</html>

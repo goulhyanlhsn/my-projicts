@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Posts - My Blog</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo">My Blog</div>
+      <div class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="posts.html">Posts</a>
+        <a href="slider.html">Slider</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    </nav>
+
+    <div class="blog">
+      <h1 class="blog-title">All Posts</h1>
+      <div id="posts-grid" class="posts-grid">
+        <div class="loading">Loading posts...</div>
+      </div>
+    </div>
+
+    <div id="post-modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2024 My Blog. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const API_URL = "http://test.com/myproject/wp-json/wp/v2/posts?_embed";
+
+      async function fetchPosts() {
+        const grid = document.getElementById("posts-grid");
+
+        try {
+          const res = await fetch(API_URL);
+          if (!res.ok) throw new Error("Failed to fetch posts");
+          const posts = await res.json();
+
+          if (posts.length === 0) {
+            grid.innerHTML = '<div class="loading">No posts found.</div>';
+            return;
+          }
+
+          grid.innerHTML = posts
+            .map((post) => {
+              const featuredImage =
+                post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+              const author = post._embedded?.author?.[0];
+              const authorName = author?.name || "Unknown";
+              const authorAvatar =
+                author?.avatar_urls?.["96"] || "https://via.placeholder.com/50";
+              return `
+            <article class="post-card" onclick="openPost(${post.id})">
+              ${featuredImage ? `<div class="post-card-image"><img src="${featuredImage}" alt="${post.title.rendered}"></div>` : ""}
+              <div class="post-card-content">
+                <h2>${post.title.rendered}</h2>
+                <div class="post-author">
+                  <img src="${authorAvatar}" alt="${authorName}" class="author-avatar">
+                  <span>${authorName}</span>
+                </div>
+              </div>
+            </article>
+          `;
+            })
+            .join("");
+        } catch (err) {
+          grid.innerHTML = `<div class="error">${err.message}</div>`;
+        }
+      }
+
+      async function openPost(id) {
+        const modal = document.getElementById("post-modal");
+        const modalBody = document.getElementById("modal-body");
+        modalBody.innerHTML = "<p>Loading...</p>";
+        modal.style.display = "block";
+
+        try {
+          const res = await fetch(
+            API_URL.replace("/posts?_embed", "/posts/" + id + "?_embed"),
+          );
+          const post = await res.json();
+          const featuredImage =
+            post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+          const author = post._embedded?.author?.[0];
+          modalBody.innerHTML = `
+          <h1>${post.title.rendered}</h1>
+          ${featuredImage ? `<img src="${featuredImage}" alt="${post.title.rendered}">` : ""}
+          <div class="content">${post.content.rendered}</div>
+          <p style="margin-top:20px;color:#666;">By ${author?.name || "Unknown"}</p>
+        `;
+        } catch (err) {
+          modalBody.innerHTML = "<p>Error loading post</p>";
+        }
+      }
+
+      function closeModal() {
+        document.getElementById("post-modal").style.display = "none";
+      }
+
+      function toggleNav() {
+        document.querySelector(".nav-menu").classList.toggle("active");
+      }
+
+      window.onclick = function (event) {
+        if (event.target == document.getElementById("post-modal")) {
+          closeModal();
+        }
+      };
+
+      fetchPosts();
+    </script>
+  </body>
+</html>

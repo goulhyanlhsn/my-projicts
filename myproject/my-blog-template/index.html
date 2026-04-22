@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Blog</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo">My Blog</div>
+      <div class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="posts.html">Posts</a>
+        <a href="slider.html">Slider</a>
+        <a href="contact.html">Contact</a>
+        <a href="portfolio.html">Portfolio</a>
+      </div>
+      <div class="nav-right">
+        <a href="login.html" class="nav-btn login-btn">Login</a>
+        <a href="signup.html" class="nav-btn signup-btn">Sign Up</a>
+      </div>
+      <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    </nav>
+
+    <div class="blog">
+      <div class="profile">
+        <img src="src/img/l.jpg" alt="Profile" class="profile-img" />
+        <h1 class="blog-title">My Blog</h1>
+      </div>
+
+      <div class="login-wrap">
+        <button id="login-btn" onclick="toggleLogin()">Login</button>
+      </div>
+
+      <div id="login-form" class="login-form" style="display: none">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+        <button onclick="login()">Sign In</button>
+      </div>
+
+      <div id="user-info" class="user-info" style="display: none">
+        <span>Welcome, <b id="user-name"></b></span>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+
+      <div class="new-post-section">
+        <button class="new-post-btn" onclick="togglePostForm()">
+          + New Post
+        </button>
+      </div>
+
+      <div class="local-posts" id="local-posts" style="display: none">
+        <h2>My Posts (Local)</h2>
+        <div class="local-post-form">
+          <input type="text" id="local-post-title" placeholder="Post Title" />
+          <textarea
+            id="local-post-content"
+            placeholder="Post Content"
+          ></textarea>
+          <button onclick="addLocalPost()">Add Post</button>
+        </div>
+        <div id="local-post-list"></div>
+      </div>
+
+      <div class="todolist">
+        <h2>Todo List</h2>
+        <div class="todo-input-wrap">
+          <input type="text" id="todo-input" placeholder="Add a new task..." />
+          <button id="add-todo">Add</button>
+        </div>
+        <ul id="todo-list"></ul>
+      </div>
+
+      <div class="posts-slider">
+        <div class="slider-header">
+          <h2>Posts Slider</h2>
+          <button class="slider-new-btn" onclick="toggleSliderPostForm()">
+            + New Post
+          </button>
+        </div>
+        <div
+          class="slider-post-form"
+          id="slider-post-form"
+          style="display: none"
+        >
+          <input type="text" id="slider-post-title" placeholder="Post Title" />
+          <input
+            type="file"
+            id="slider-post-file"
+            accept="image/*"
+            onchange="previewSliderImage()"
+          />
+          <img
+            id="slider-img-preview"
+            style="
+              display: none;
+              width: 100px;
+              height: 60px;
+              object-fit: cover;
+              border-radius: 4px;
+            "
+          />
+          <input
+            type="text"
+            id="slider-post-image"
+            placeholder="Or Image URL"
+          />
+          <button onclick="addSliderPost()">Add to Slider</button>
+        </div>
+        <div class="slider-container">
+          <button class="slider-btn prev" onclick="slidePosts(-1)">
+            &#10094;
+          </button>
+          <div class="slider-wrapper">
+            <div id="slider-track" class="slider-track"></div>
+          </div>
+          <button class="slider-btn next" onclick="slidePosts(1)">
+            &#10095;
+          </button>
+        </div>
+        <div id="slider-dots" class="slider-dots"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2024 My Blog. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="post-modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script>
+      const API_URL = "http://test.com/myproject/wp-json/wp/v2/posts?_embed";
+
+      async function openPost(id) {
+        const modal = document.getElementById("post-modal");
+        const modalBody = document.getElementById("modal-body");
+        modalBody.innerHTML = "<p>Loading...</p>";
+        modal.style.display = "block";
+
+        try {
+          const res = await fetch(
+            API_URL.replace("/posts?_embed", "/posts/" + id + "?_embed"),
+          );
+          const post = await res.json();
+          const featuredImage =
+            post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+          const author = post._embedded?.author?.[0];
+          modalBody.innerHTML = `
+            <h1>${post.title.rendered}</h1>
+            ${featuredImage ? `<img src="${featuredImage}" alt="${post.title.rendered}">` : ""}
+            <div class="content">${post.content.rendered}</div>
+            <p style="margin-top:20px;color:#666;">By ${author?.name || "Unknown"}</p>
+          `;
+        } catch (err) {
+          modalBody.innerHTML = "<p>Error loading post</p>";
+        }
+      }
+
+      function closeModal() {
+        document.getElementById("post-modal").style.display = "none";
+      }
+
+      window.onclick = function (event) {
+        if (event.target == document.getElementById("post-modal")) {
+          closeModal();
+        }
+      };
+
+      async function fetchPosts() {
+        try {
+          const res = await fetch(API_URL);
+          if (!res.ok) throw new Error("Failed to fetch posts");
+          const posts = await res.json();
+
+          if (posts.length === 0) {
+            grid.innerHTML = '<div class="loading">No posts found.</div>';
+            return;
+          }
+
+          grid.innerHTML = posts
+            .map((post) => {
+              const featuredImage =
+                post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+              const author = post._embedded?.author?.[0];
+              const authorName = author?.name || "Unknown";
+              const authorAvatar =
+                author?.avatar_urls?.["96"] || "https://via.placeholder.com/50";
+              return `
+            <article class="post-card" onclick="openPost(${post.id})">
+              ${
+                featuredImage
+                  ? `
+                <div class="post-card-image">
+                  <img src="${featuredImage}" alt="${post.title.rendered}">
+                </div>
+              `
+                  : ""
+              }
+              <div class="post-card-content">
+                <h2>${post.title.rendered}</h2>
+                <div class="post-author">
+                  <img src="${authorAvatar}" alt="${authorName}" class="author-avatar">
+                  <span>${authorName}</span>
+                </div>
+              </div>
+            </article>
+          `;
+            })
+            .join("");
+
+          const sliderTrack = document.getElementById("slider-track");
+          sliderTrack.innerHTML = posts
+            .slice(0, 10)
+            .map((post) => {
+              const featuredImage =
+                post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+              return `
+              <div class="slide">
+                ${
+                  featuredImage
+                    ? `<img src="${featuredImage}" alt="${post.title.rendered}">`
+                    : `<div class="slide-no-img">No Image</div>`
+                }
+                <div class="slide-content">
+                  <h3>${post.title.rendered}</h3>
+                </div>
+              </div>
+            `;
+            })
+            .join("");
+
+          const dotsContainer = document.getElementById("slider-dots");
+          const postCount = Math.min(posts.length, 10);
+          dotsContainer.innerHTML = Array(postCount)
+            .fill(0)
+            .map(
+              (_, i) =>
+                `<span class="dot ${i === 0 ? "active" : ""}" onclick="goToSlide(${i})"></span>`,
+            )
+            .join("");
+        } catch (err) {
+          grid.innerHTML = `<div class="error">${err.message}</div>`;
+        }
+      }
+
+      fetchPosts();
+      loadSliderPosts();
+
+      function toggleNav() {
+        document.querySelector(".nav-menu").classList.toggle("active");
+      }
+
+      function showSection(id) {
+        const target = {
+          posts: document.getElementById("posts-grid"),
+          slider: document.querySelector(".posts-slider"),
+          todolist: document.querySelector(".todolist"),
+          local: document.getElementById("local-posts"),
+        }[id];
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }
+
+      let slideIndex = 0;
+      function slidePosts(dir) {
+        const track = document.getElementById("slider-track");
+        const slides = track.children;
+        if (slides.length === 0) return;
+        slideIndex += dir;
+        if (slideIndex < 0) slideIndex = slides.length - 1;
+        if (slideIndex >= slides.length) slideIndex = 0;
+        const width = slides[0].offsetWidth + 20;
+        track.style.transform = "translateX(" + -slideIndex * width + "px)";
+        updateDots();
+      }
+
+      function updateDots() {
+        const dots = document.querySelectorAll(".dot");
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === slideIndex);
+        });
+      }
+
+      window.goToSlide = function (index) {
+        slideIndex = index;
+        const track = document.getElementById("slider-track");
+        const slides = track.children;
+        if (slides.length === 0) return;
+        const width = slides[0].offsetWidth + 20;
+        track.style.transform = "translateX(" + -slideIndex * width + "px)";
+        updateDots();
+      };
+
+      function toggleSliderPostForm() {
+        const form = document.getElementById("slider-post-form");
+        form.style.display = form.style.display === "none" ? "block" : "none";
+      }
+
+      function loadSliderPosts() {
+        const posts = JSON.parse(localStorage.getItem("slider_posts") || "[]");
+        const track = document.getElementById("slider-track");
+        const dots = document.getElementById("slider-dots");
+        if (posts.length === 0) {
+          track.innerHTML =
+            '<div class="slide"><div class="slide-no-img">No posts</div></div>';
+          return;
+        }
+        track.innerHTML = posts
+          .map(
+            (p, i) => `
+          <div class="slide">
+            ${p.image ? `<img src="${p.image}" alt="${p.title}">` : `<div class="slide-no-img">No Image</div>`}
+            <div class="slide-content">
+              <h3>${p.title}</h3>
+              <button class="slide-delete-btn" onclick="deleteSliderPost(${i})">Delete</button>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+        dots.innerHTML = posts
+          .map(
+            (_, i) =>
+              `<span class="dot ${i === 0 ? "active" : ""}" onclick="goToSlide(${i})"></span>`,
+          )
+          .join("");
+      }
+
+      function deleteSliderPost(index) {
+        const posts = JSON.parse(localStorage.getItem("slider_posts") || "[]");
+        posts.splice(index, 1);
+        localStorage.setItem("slider_posts", JSON.stringify(posts));
+        slideIndex = 0;
+        loadSliderPosts();
+      }
+
+      function addSliderPost() {
+        const title = document.getElementById("slider-post-title").value.trim();
+        const image = document.getElementById("slider-post-image").value.trim();
+        if (!title) return;
+        const posts = JSON.parse(localStorage.getItem("slider_posts") || "[]");
+        posts.unshift({ title, image, date: new Date().toLocaleString() });
+        localStorage.setItem("slider_posts", JSON.stringify(posts));
+        document.getElementById("slider-post-title").value = "";
+        document.getElementById("slider-post-image").value = "";
+        document.getElementById("slider-post-file").value = "";
+        document.getElementById("slider-img-preview").style.display = "none";
+        loadSliderPosts();
+      }
+
+      function previewSliderImage() {
+        const file = document.getElementById("slider-post-file").files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById("slider-post-image").value =
+              e.target.result;
+            const preview = document.getElementById("slider-img-preview");
+            preview.src = e.target.result;
+            preview.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      const todoInput = document.getElementById("todo-input");
+      const addTodoBtn = document.getElementById("add-todo");
+      const todoList = document.getElementById("todo-list");
+
+      function loadTodos() {
+        const saved = localStorage.getItem("todos");
+        if (saved) renderTodos(JSON.parse(saved));
+      }
+
+      function saveTodos(todos) {
+        localStorage.setItem("todos", JSON.stringify(todos));
+      }
+
+      function renderTodos(todos) {
+        todoList.innerHTML = todos
+          .map(
+            (todo, index) => `
+            <li class="${todo.done ? "done" : ""}">
+              <span onclick="toggleTodo(${index})">${todo.text}</span>
+              <button onclick="deleteTodo(${index})" class="delete-btn">&times;</button>
+            </li>
+          `,
+          )
+          .join("");
+      }
+
+      function addTodo() {
+        const text = todoInput.value.trim();
+        if (!text) {
+          showError("Please enter a task!");
+          return;
+        }
+        if (text.length < 3) {
+          showError("Task must be at least 3 characters!");
+          return;
+        }
+        hideError();
+        const saved = JSON.parse(localStorage.getItem("todos") || "[]");
+        saved.push({ text, done: false, time: new Date().toLocaleString() });
+        saveTodos(saved);
+        renderTodos(saved);
+        todoInput.value = "";
+      }
+
+      function showError(msg) {
+        const err = document.getElementById("todo-error");
+        if (!err) {
+          const div = document.createElement("div");
+          div.id = "todo-error";
+          div.className = "todo-error";
+          div.textContent = msg;
+          document
+            .querySelector(".todolist")
+            .insertBefore(div, document.getElementById("todo-list"));
+        } else {
+          err.textContent = msg;
+        }
+      }
+
+      function hideError() {
+        const err = document.getElementById("todo-error");
+        if (err) err.remove();
+      }
+
+      function renderTodos(todos) {
+        todoList.innerHTML = todos
+          .map(
+            (todo, index) => `
+            <li class="${todo.done ? "done" : ""}">
+              <div class="todo-item">
+                <span onclick="toggleTodo(${index})">${todo.text}</span>
+                <small class="todo-time">${todo.time}</small>
+              </div>
+              <div class="todo-actions">
+                <button onclick="editTodo(${index})" class="edit-btn">Edit</button>
+                <button onclick="deleteTodo(${index})" class="delete-btn">&times;</button>
+              </div>
+            </li>
+          `,
+          )
+          .join("");
+      }
+
+      window.editTodo = function (index) {
+        const saved = JSON.parse(localStorage.getItem("todos") || "[]");
+        const newText = prompt("Edit task:", saved[index].text);
+        if (newText !== null && newText.trim()) {
+          saved[index].text = newText.trim();
+          saveTodos(saved);
+          renderTodos(saved);
+        }
+      };
+
+      window.toggleTodo = function (index) {
+        const saved = JSON.parse(localStorage.getItem("todos") || "[]");
+        saved[index].done = !saved[index].done;
+        saveTodos(saved);
+        renderTodos(saved);
+      };
+
+      window.deleteTodo = function (index) {
+        const saved = JSON.parse(localStorage.getItem("todos") || "[]");
+        saved.splice(index, 1);
+        saveTodos(saved);
+        renderTodos(saved);
+      };
+
+      addTodoBtn.addEventListener("click", addTodo);
+      todoInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") addTodo();
+      });
+
+      loadTodos();
+
+      const loginForm = document.getElementById("login-form");
+      const loginBtn = document.getElementById("login-btn");
+      const userInfo = document.getElementById("user-info");
+
+      function checkLogin() {
+        const user = localStorage.getItem("wp_user");
+        if (user) {
+          loginForm.style.display = "none";
+          loginBtn.style.display = "none";
+          userInfo.style.display = "flex";
+          document.getElementById("user-name").textContent = user;
+          document.getElementById("create-post").style.display = "block";
+        }
+      }
+
+      function toggleLogin() {
+        loginForm.style.display =
+          loginForm.style.display === "none" ? "block" : "none";
+      }
+
+      function login() {
+        const user = document.getElementById("username").value.trim();
+        const pass = document.getElementById("password").value;
+        if (user && pass) {
+          localStorage.setItem("wp_user", user);
+          localStorage.setItem("wp_pass", pass);
+          checkLogin();
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("wp_user");
+        localStorage.removeItem("wp_pass");
+        localStorage.removeItem("user");
+        loginForm.style.display = "none";
+        loginBtn.style.display = "inline-block";
+        userInfo.style.display = "none";
+        document.getElementById("create-post").style.display = "none";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+      }
+
+      checkLogin();
+
+      function togglePostForm() {
+        const form = document.getElementById("local-posts");
+        form.style.display = form.style.display === "none" ? "block" : "none";
+      }
+
+      function loadLocalPosts() {
+        const posts = JSON.parse(localStorage.getItem("local_posts") || "[]");
+        const list = document.getElementById("local-post-list");
+        if (posts.length === 0) {
+          list.innerHTML = "<p class='no-posts'>No local posts yet.</p>";
+          return;
+        }
+        list.innerHTML = posts
+          .map(
+            (p, i) => `
+          <div class="local-post-item" id="post-${i}">
+            <h3>${p.title}</h3>
+            <p class="post-excerpt">${p.content.substring(0, 100)}${p.content.length > 100 ? "..." : ""}</p>
+            <p class="post-full" style="display:none;">${p.content}</p>
+            <small>${p.date}</small>
+            <div class="post-actions">
+              <button onclick="openPost(${i})" class="open-btn">Open</button>
+              <button onclick="deleteLocalPost(${i})" class="delete-btn">Delete</button>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function openPost(index) {
+        const post = document.getElementById("post-" + index);
+        const excerpt = post.querySelector(".post-excerpt");
+        const full = post.querySelector(".post-full");
+        const btn = post.querySelector(".open-btn");
+        if (full.style.display === "none") {
+          full.style.display = "block";
+          excerpt.style.display = "none";
+          btn.textContent = "Close";
+        } else {
+          full.style.display = "none";
+          excerpt.style.display = "block";
+          btn.textContent = "Open";
+        }
+      }
+
+      function addLocalPost() {
+        const title = document.getElementById("local-post-title").value.trim();
+        const content = document
+          .getElementById("local-post-content")
+          .value.trim();
+        if (!title || !content) return;
+        const posts = JSON.parse(localStorage.getItem("local_posts") || "[]");
+        posts.unshift({ title, content, date: new Date().toLocaleString() });
+        localStorage.setItem("local_posts", JSON.stringify(posts));
+        document.getElementById("local-post-title").value = "";
+        document.getElementById("local-post-content").value = "";
+        loadLocalPosts();
+      }
+
+      function deleteLocalPost(index) {
+        const posts = JSON.parse(localStorage.getItem("local_posts") || "[]");
+        posts.splice(index, 1);
+        localStorage.setItem("local_posts", JSON.stringify(posts));
+        loadLocalPosts();
+      }
+
+      loadLocalPosts();
+    </script>
+  </body>
+</html>
